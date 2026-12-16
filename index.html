@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《百日雨》从堤顶余量到县政全图</title>
+<meta name="description" content="《百日雨》机制解说：从堤顶余量、降雨洪峰、粮仓病坊到五方邻县朝誉的连锁关系、剧情入账与差务价目。">
+<meta name="theme-color" content="#1b3931">
+<style>
+:root {
+  color-scheme:light;
+  --paper:#eee9dc; --page:#fffaf0; --ink:#23352c; --muted:#536357;
+  --line:#cfc9b6; --pine:#1b3931; --accent:#875033; --note:#eef0e4;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --barh:58px;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html { scroll-behavior:smooth; scroll-padding-top:calc(var(--barh) + 16px) }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.75 var(--sans); -webkit-text-size-adjust:100% }
+body.no-scroll { overflow:hidden }
+a { color:#28574b; text-decoration-thickness:.075em; text-underline-offset:.22em }
+a:hover { color:#823f2a }
+button,input { font:inherit; color:inherit }
+button { cursor:pointer }
+:focus-visible { outline:2px solid #94613c; outline-offset:3px }
+.skip { position:absolute; left:-10000px; top:0; background:var(--page); padding:8px 14px; z-index:200 }
+.skip:focus { left:12px; top:12px }
+
+/* header */
+.site-header { background:var(--pine); color:#fff1cc }
+.header-inner { max-width:1420px; margin:0 auto; padding:20px 24px; display:flex; align-items:center; gap:14px 16px; flex-wrap:wrap }
+.brand-tag { padding:3px 8px; color:#f7d7a5; border:1px solid #ba9b70; white-space:nowrap; font-size:.92rem; letter-spacing:.08em }
+.header-title { min-width:0; flex:1 1 320px }
+.header-title h1 { margin:0; font:700 clamp(22px,3vw,33px)/1.25 var(--serif); letter-spacing:.015em }
+.header-title p { margin:5px 0 0; color:#c9d6c4; font-size:.85rem; letter-spacing:.02em }
+.site-links { display:flex; flex-wrap:wrap; gap:8px; margin-left:auto }
+.site-links a { color:#f7e4bb; border:1px solid #5d7d6f; border-radius:4px; padding:5px 11px; font-size:.86rem; text-decoration:none; white-space:nowrap }
+.site-links a:hover { background:#274a40; color:#fff6dc }
+.site-links a::after { content:"↗"; font-size:.78em; margin-left:3px; opacity:.75 }
+
+/* sticky bar */
+.bar { position:sticky; top:0; z-index:30; background:rgba(238,233,220,.95); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-bottom:1px solid var(--line) }
+.bar-inner { max-width:1420px; margin:0 auto; padding:9px 24px; display:flex; align-items:center; justify-content:space-between; gap:10px 18px }
+.quick { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:.92rem }
+.quick a { padding:3px 4px; text-decoration:none; color:#31554b; white-space:nowrap }
+.quick a:hover { color:var(--accent) }
+.quick a[aria-current] { color:var(--accent); box-shadow:inset 0 -2px var(--accent); font-weight:700 }
+.search-wrap { position:relative; flex:0 1 21rem; min-width:min(100%,15rem) }
+.search { width:100%; padding:7px 12px; border:1px solid #a7ab95; border-radius:6px; background:var(--page); font-size:.94rem }
+.search::placeholder { color:#7b8577 }
+.search:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 2px rgba(135,80,51,.16) }
+.search-results { position:absolute; top:calc(100% + 6px); right:0; width:min(580px,calc(100vw - 24px)); max-height:64vh; overflow:auto; background:var(--page); border:1px solid var(--line); border-radius:6px; box-shadow:0 12px 30px rgba(27,57,49,.18); z-index:40; padding:6px }
+.sr-meta { padding:5px 10px 7px; font-size:.78rem; color:var(--muted); border-bottom:1px solid #e8e2d1 }
+.sr-item { display:block; width:100%; text-align:left; background:transparent; border:0; padding:8px 10px; cursor:pointer; border-radius:4px; font:inherit; color:inherit }
+.sr-item:hover, .sr-item.is-current { background:var(--note) }
+.sr-sec { display:block; font-size:.76rem; color:var(--muted); margin-bottom:2px }
+.sr-text { display:block; font-size:.9rem; line-height:1.6 }
+.sr-text mark { background:#f5e3ae; color:inherit; padding:0 1px; border-radius:2px }
+.sr-empty { padding:14px 10px; color:var(--muted); font-size:.9rem }
+.progress { position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--accent) }
+
+/* layout */
+.layout { max-width:1420px; margin:0 auto; padding:22px 24px 64px; display:grid; grid-template-columns:232px minmax(0,1fr); gap:26px; align-items:start }
+.directory { position:sticky; top:calc(var(--barh) + 14px); max-height:calc(100dvh - var(--barh) - 30px); overflow:auto; padding:0 6px 12px 0; scrollbar-width:thin; font-size:.92rem }
+.directory-head { font-weight:700; color:var(--muted); font-size:.78rem; letter-spacing:.14em; margin:2px 0 8px 8px }
+.directory ul, .mobile-toc ul { list-style:none; margin:0; padding:0 }
+.directory > ul > li { margin-bottom:2px }
+.directory a { display:block; padding:5px 8px; border-radius:4px; text-decoration:none; line-height:1.45; color:var(--ink) }
+.directory a:hover { background:#e0e5d4; color:#663b29 }
+.directory a[aria-current] { background:#dfe6d2; color:#6c3d27; font-weight:700 }
+.directory ul ul { margin:1px 0 4px 10px; padding-left:6px; border-left:1px solid var(--line); font-size:.88em }
+.directory ul ul a { padding:4px 8px; color:#3a5045 }
+.dir-meta { margin:14px 8px 0; font-size:.78rem; color:var(--muted); line-height:1.6 }
+.main-col { min-width:0 }
+
+/* reading */
+.reading { background:var(--page); border:1px solid var(--line); padding:clamp(18px,3vw,38px); min-width:0; box-shadow:0 1px 0 rgba(35,53,44,.04) }
+.reading > :last-child { margin-bottom:0 }
+.lede { border-bottom:1px dashed #d6cfba; padding-bottom:12px; margin-bottom:6px; font-size:1.01rem }
+.lede p { margin:0 0 10px }
+.lede > :last-child { margin-bottom:2px }
+.chapter { margin-top:38px }
+.lede + .chapter { margin-top:16px }
+h2 { font:700 clamp(24px,2.5vw,31px)/1.35 var(--serif); letter-spacing:.015em; margin:0 0 16px; padding-bottom:11px; border-bottom:1px solid var(--line); scroll-margin-top:calc(var(--barh) + 16px) }
+h3 { font:700 1.22rem/1.45 var(--serif); margin:30px 0 10px; padding-left:11px; border-left:3px solid #b29a6f; scroll-margin-top:calc(var(--barh) + 16px) }
+h2 .anchor, h3 .anchor { opacity:0; margin-left:8px; font:400 .72em var(--sans); color:var(--muted); text-decoration:none; vertical-align:middle; transition:opacity .15s }
+h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity:1 }
+p { margin:0 0 12px; line-height:1.88 }
+strong { color:#17332b; font-weight:700 }
+code { font:.86em/1.55 var(--mono); background:#f1ecdf; border:1px solid #e2dcc9; border-radius:3px; padding:1px 5px; overflow-wrap:anywhere; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+blockquote { margin:14px 0 18px; padding:12px 16px; background:#f2eddf; border-left:3px solid #b29a6f; font-family:var(--serif); font-size:1.05rem; line-height:1.82 }
+blockquote p { margin:0; line-height:inherit }
+ul, ol { margin:8px 0 14px; padding-left:1.35em }
+li { margin:4px 0; line-height:1.8 }
+.src-link::after { content:"↗"; display:inline-block; font-size:.72em; margin-left:2px; opacity:.55 }
+.localdoc { border-bottom:1px dotted #9a9784; color:var(--muted); cursor:help }
+.ext-link::after { content:"↗"; font-size:.72em; margin-left:2px; opacity:.6 }
+
+/* tables */
+.table-wrap { overflow-x:auto; margin:12px 0 18px; border:1px solid var(--line); border-radius:4px; background:#fffdf8; -webkit-overflow-scrolling:touch }
+table { border-collapse:collapse; width:100%; font-size:.93rem; line-height:1.68 }
+th, td { padding:9px 12px; text-align:left; vertical-align:top; border-top:1px solid #e4dfce }
+thead th { background:#eae5d4; border-top:0; border-bottom:1px solid var(--line); font-weight:700; color:#1d3a31; white-space:nowrap }
+tbody tr:nth-child(even) { background:#faf6ea }
+tbody tr:hover { background:#f0f1e0 }
+td:first-child { font-weight:600; color:#1b3931 }
+td .src-link, td .localdoc, td .ext-link { overflow-wrap:anywhere }
+.table-chain { min-width:960px }
+.table-chain td:first-child { min-width:8.2em }
+.table-chain td:nth-child(2) { min-width:16em }
+.table-chain td:nth-child(3) { min-width:17em }
+.table-chain td:nth-child(4) { min-width:9em }
+.table-filter { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin:16px 0 -1px; font-size:.9rem }
+.table-filter label { font-weight:700; color:#1d3a31 }
+.table-filter input { flex:1 1 220px; max-width:330px; padding:6px 11px; border:1px solid #a7ab95; border-radius:6px; background:var(--page); font-size:.9rem }
+.table-filter input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 2px rgba(135,80,51,.14) }
+.filter-count { color:var(--muted); font-size:.84rem }
+.filter-clear { background:transparent; border:0; padding:2px 4px; text-decoration:underline; text-underline-offset:.2em; color:#31554b; font-size:.84rem }
+
+/* diagram */
+.diagram { margin:18px 0 10px; padding:12px 14px 10px; background:#fffdf7; border:1px solid var(--line); border-radius:4px }
+.diagram-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-bottom:8px }
+.diagram-legend { display:flex; flex-wrap:wrap; gap:4px 15px; list-style:none; margin:0; padding:0; font-size:.82rem; color:var(--muted) }
+.diagram-legend li { display:flex; align-items:center; gap:6px; margin:0 }
+.sw { display:inline-block; width:13px; height:13px; border-radius:3px; border:1px solid }
+.sw-risk { background:#e3ece6; border-color:#6c8a78 }
+.sw-city { background:#f6ead6; border-color:#b28e5f }
+.sw-gov { background:#ecefe0; border-color:#87986a }
+.sw-end { background:#f1e1d4; border-color:#9d5f3b }
+.diagram-zoom { font-size:.85rem; padding:4px 11px; border:1px solid #a7ab95; border-radius:4px; background:var(--page); color:#31554b }
+.diagram-zoom:hover { border-color:var(--accent); color:var(--accent) }
+.diagram-scroll { overflow-x:auto; border:1px solid #e6e0cd; border-radius:3px; background:#fffdf7; -webkit-overflow-scrolling:touch }
+.diagram-svg { display:block; width:100%; min-width:960px; height:auto }
+.diagram figcaption { margin-top:8px; font-size:.83rem; color:var(--muted); line-height:1.6 }
+.diagram .node rect { stroke-width:1.4; transition:stroke .15s, stroke-width .15s }
+.diagram .node text { font-family:var(--sans); font-size:14px; fill:var(--ink); font-weight:600; pointer-events:none }
+.node-risk rect { fill:#e3ece6; stroke:#6c8a78 }
+.node-city rect { fill:#f6ead6; stroke:#b28e5f }
+.node-gov rect { fill:#ecefe0; stroke:#87986a }
+.node-end rect { fill:#f1e1d4; stroke:#9d5f3b }
+.node-end text { fill:#6e3c24; font-weight:700 }
+.diagram .node { cursor:pointer; outline:none; transition:opacity .15s }
+.diagram .node:hover rect, .diagram .node:focus-visible rect { stroke:var(--accent); stroke-width:2.2 }
+.diagram .node:focus-visible rect { stroke-dasharray:5 3 }
+.diagram .edge { fill:none; stroke:#8c9788; stroke-width:1.5; transition:stroke .15s, opacity .15s, stroke-width .15s }
+.diagram .edge-label { font-family:var(--sans); font-size:11.5px; fill:#43564b; paint-order:stroke; stroke:#fffdf7; stroke-width:4px; stroke-linejoin:round; pointer-events:none; transition:fill .15s, opacity .15s }
+.diagram-svg.has-hover .node:not(.is-active) { opacity:.24 }
+.diagram-svg.has-hover .edge:not(.is-active) { opacity:.12 }
+.diagram-svg.has-hover .edge-label:not(.is-active) { opacity:.14 }
+.diagram-svg .edge.is-active { stroke:var(--accent); stroke-width:2.2; marker-end:url(#arrow-hi); opacity:1 }
+.diagram-svg .edge-label.is-active { fill:var(--accent); font-weight:700; opacity:1 }
+.diagram-svg .node.is-active rect { stroke:var(--accent); stroke-width:2.3 }
+.mermaid-src { margin-top:10px; border-top:1px solid #e6e0cd; padding-top:8px; font-size:.84rem; color:var(--muted) }
+.mermaid-src summary { cursor:pointer; width:fit-content; padding:2px 0 }
+.mermaid-src pre { margin:8px 0 0; padding:10px 12px; background:#f4f0e4; border:1px solid #e2dcc9; border-radius:4px; overflow:auto; font:.82rem/1.6 var(--mono); color:#33443a }
+.mermaid-src code { background:transparent; border:0; padding:0; font:inherit; overflow-wrap:normal }
+
+/* zoom */
+.diagram.is-zoomed { position:fixed; inset:0; z-index:100; margin:0; border-radius:0; overflow:auto; padding:12px 22px 30px; background:#fffdf7 }
+.diagram.is-zoomed .diagram-head { position:sticky; top:-12px; z-index:2; background:#fffdf7; padding:10px 0 8px; border-bottom:1px solid var(--line); margin-bottom:10px }
+.diagram.is-zoomed .diagram-scroll { overflow:visible; border-radius:0 }
+.diagram.is-zoomed .diagram-svg { width:100%; min-width:1320px }
+
+/* mobile toc + footer + totop */
+.mobile-toc { display:none; background:var(--page); border:1px solid var(--line); border-radius:4px; padding:8px 13px; margin-bottom:10px }
+.mobile-toc summary { cursor:pointer; font-weight:700; color:#31554b }
+.mobile-toc ul { margin:6px 0 2px }
+.mobile-toc a { display:block; padding:6px 4px; text-decoration:none }
+.mobile-toc ul ul { padding-left:14px; margin:0 0 4px; border-left:1px solid var(--line); font-size:.92em }
+.foot { margin:18px 2px 0; color:var(--muted); font-size:.82rem; line-height:1.8 }
+.foot a { color:#31554b }
+.totop { position:fixed; right:18px; bottom:18px; width:38px; height:38px; display:grid; place-items:center; background:var(--pine); color:#fff1cc; border-radius:50%; text-decoration:none; opacity:0; pointer-events:none; transition:opacity .2s; z-index:35; font-size:1.05rem }
+.totop.show { opacity:.9; pointer-events:auto }
+.totop:hover { opacity:1; color:#fff }
+.flash { animation:flashbg 1.9s ease-out }
+@keyframes flashbg { 0% { background-color:#f7e3a6 } 100% { background-color:transparent } }
+
+@media (max-width:960px) {
+  :root { --barh:0px }
+  .header-inner { padding:16px }
+  .site-links { margin-left:0 }
+  .bar { position:static }
+  .bar-inner { padding:8px 12px; flex-wrap:wrap; gap:7px 10px }
+  .quick { order:2; width:100%; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; padding-bottom:2px; scrollbar-width:none }
+  .quick::-webkit-scrollbar { display:none }
+  .search-wrap { order:1; flex:1 1 100% }
+  .search-results { right:auto; left:0; width:100% }
+  .layout { grid-template-columns:1fr; gap:10px; padding:12px 12px 44px }
+  .directory { display:none }
+  .mobile-toc { display:block }
+  .reading { padding:16px }
+  h2 { font-size:1.55rem }
+  .diagram { padding:8px }
+  .diagram-svg { min-width:860px }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important }
+}
+@media print {
+  .bar, .directory, .mobile-toc, .site-links, .totop, .diagram-zoom, .mermaid-src, .table-filter, .skip { display:none !important }
+  body { background:#fff }
+  .site-header { -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  .layout { display:block; padding:0; max-width:none }
+  .reading { border:0; padding:0; box-shadow:none }
+  .table-wrap, .diagram { overflow:visible; break-inside:avoid }
+  .table-wrap table, .table-chain { min-width:0 }
+  .diagram-scroll { overflow:visible }
+  .diagram-svg { min-width:0 }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#reading">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner">
+    <span class="brand-tag" aria-hidden="true">百日雨</span>
+    <div class="header-title">
+      <h1>从堤顶余量到县政全图</h1>
+      <p>机制解说 · 适用第 15 版新开正局 · 更新至 2026-12-13</p>
+    </div>
+    <nav class="site-links" aria-label="相关站点">
+      <a href="https://winter-secret.github.io/bairiyu-evidence/" target="_blank" rel="noopener">史料志 · 证据链</a>
+      <a href="https://winter-secret.github.io/bairiyu/" target="_blank" rel="noopener">网页试玩</a>
+    </nav>
+  </div>
+</header>
+<nav class="bar" id="topbar" aria-label="快速导航与搜索">
+  <div class="bar-inner">
+    <div class="quick"><a href="#一从河水与堤起步">总览</a>
+<a href="#九连锁表">连锁表</a>
+<a href="#剧情怎样进入数值">剧情→数值</a>
+<a href="#十差务价目与办结去向">差务价目</a>
+<a href="#十一从实玩读数到连锁后果">实玩核对</a></div>
+    <div class="search-wrap">
+      <input id="search" class="search" type="search" placeholder="搜：米价、平粜、联呈、决口…" aria-label="搜索全文（⌘K）" autocomplete="off" spellcheck="false">
+      <div id="searchResults" class="search-results" hidden role="listbox" aria-label="搜索结果"></div>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</nav>
+<main>
+  <div class="layout">
+    <aside class="directory" aria-label="本页目录">
+      <div class="directory-head">目录</div>
+      <ul>
+<li><a href="#一从河水与堤起步">一、从河水与堤起步</a>
+</li>
+<li><a href="#二降雨洪峰和工期怎样推进">二、降雨、洪峰和工期怎样推进</a>
+</li>
+<li><a href="#三决口迁避和一条渡船">三、决口、迁避和一条渡船</a>
+</li>
+<li><a href="#四主仓高仓粮铺各记一笔账">四、主仓、高仓、粮铺各记一笔账</a>
+</li>
+<li><a href="#五病坊连着劳役库银连着市场">五、病坊连着劳役，库银连着市场</a>
+</li>
+<li><a href="#六五方邻县和朝廷怎样参与救灾">六、五方、邻县和朝廷怎样参与救灾</a>
+</li>
+<li><a href="#七同一座城为何每天都能发生不同的事">七、同一座城为何每天都能发生不同的事</a>
+</li>
+<li><a href="#八从哪里看正在发生什么">八、从哪里看正在发生什么</a>
+</li>
+<li><a href="#九连锁表">九、连锁表</a>
+<ul>
+<li><a href="#剧情怎样进入数值">剧情怎样进入数值</a></li>
+</ul>
+</li>
+<li><a href="#十差务价目与办结去向">十、差务价目与办结去向</a>
+<ul>
+<li><a href="#备汛方略的长期影响">备汛方略的长期影响</a></li>
+<li><a href="#五方议事的两种交换">五方议事的两种交换</a></li>
+</ul>
+</li>
+<li><a href="#十一从实玩读数到连锁后果">十一、从实玩读数到连锁后果</a>
+<ul>
+<li><a href="#为什么是这些数">为什么是这些数</a></li>
+<li><a href="#核对后已更正的口径">核对后已更正的口径</a></li>
+</ul>
+</li>
+</ul>
+      <p class="dir-meta">约 19,243 字 · 通读约 38 分钟</p>
+    </aside>
+    <div class="main-col">
+      <details class="mobile-toc">
+        <summary>本页目录</summary>
+        <ul>
+<li><a href="#一从河水与堤起步">一、从河水与堤起步</a>
+</li>
+<li><a href="#二降雨洪峰和工期怎样推进">二、降雨、洪峰和工期怎样推进</a>
+</li>
+<li><a href="#三决口迁避和一条渡船">三、决口、迁避和一条渡船</a>
+</li>
+<li><a href="#四主仓高仓粮铺各记一笔账">四、主仓、高仓、粮铺各记一笔账</a>
+</li>
+<li><a href="#五病坊连着劳役库银连着市场">五、病坊连着劳役，库银连着市场</a>
+</li>
+<li><a href="#六五方邻县和朝廷怎样参与救灾">六、五方、邻县和朝廷怎样参与救灾</a>
+</li>
+<li><a href="#七同一座城为何每天都能发生不同的事">七、同一座城为何每天都能发生不同的事</a>
+</li>
+<li><a href="#八从哪里看正在发生什么">八、从哪里看正在发生什么</a>
+</li>
+<li><a href="#九连锁表">九、连锁表</a>
+<ul>
+<li><a href="#剧情怎样进入数值">剧情怎样进入数值</a></li>
+</ul>
+</li>
+<li><a href="#十差务价目与办结去向">十、差务价目与办结去向</a>
+<ul>
+<li><a href="#备汛方略的长期影响">备汛方略的长期影响</a></li>
+<li><a href="#五方议事的两种交换">五方议事的两种交换</a></li>
+</ul>
+</li>
+<li><a href="#十一从实玩读数到连锁后果">十一、从实玩读数到连锁后果</a>
+<ul>
+<li><a href="#为什么是这些数">为什么是这些数</a></li>
+<li><a href="#核对后已更正的口径">核对后已更正的口径</a></li>
+</ul>
+</li>
+</ul>
+      </details>
+      <article class="reading" id="reading">
+        <div class="lede"><p>适用版本为 Summer「百日雨 网页试玩」第 15 版新开正局，更新至 2026 年 12 月 13 日。续办旧存档按开局版本结算。文中的历史材料、模拟参数和案例算术各有出处。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/main.rs#L449" target="_blank" rel="noopener" title="查看源码：game/src/main.rs 第 449 行">正局入口</a> · <span class="localdoc" title="本地核对文档《百日雨_三项生计上线/上线核验.md》，未随公网站点发布">三项生计上线核验</span> · <span class="localdoc" title="本地核对文档《百日雨_洪涝档案影印逐条校核.md》，未随公网站点发布">史料、原文与改编对照</span></p>
+<p>先读一至八节，可从一个数推到全县的制度。查某个数上涨或某件事办成之后影响什么，直接看<a href="#九连锁表">连锁表</a>。查前案究竟改了哪笔账、后案读了什么，用<a href="#剧情怎样进入数值">剧情怎样进入数值</a>。查每道差花多少钱、占哪一班，用<a href="#十差务价目与办结去向">差务价目</a>。</p>
+</div>
+        <section class="chapter" aria-labelledby="一从河水与堤起步"><h2 id="一从河水与堤起步">一、从河水与堤起步<a class="anchor" href="#一从河水与堤起步" aria-label="本节链接">#</a></h2>
+<p>假定你站在东堤上，手里只有两笔读数。第一笔是<strong>堤顶高多少</strong>，第二笔是界面上的<strong>折算水势</strong>。折算水势等于河道水位加河段偏差与暗患折算。两数相减，就得到用于判断本段险情的余量。这就是玩家每天判断险情的起点。</p>
+<blockquote>
+<p>堤顶余量（尺）＝【堤顶（丈）− 河水位（丈）− 本段水势偏差（丈）− 0.45 × 本段隐患】× 10。</p>
+</blockquote>
+<p>开局河水位是 3.95 丈。取无隐患的起始基准，东堤高 4.50 丈，水势偏差为 −0.10 丈，因此东堤迎水 3.85 丈，<strong>还剩 6.5 尺</strong>。同样计算，西、北、南堤还有 11.0、9.0、7.5 尺。若同一刻河面涨 4 尺，东堤只剩 2.5 尺，西堤还有 7.0 尺。四段都少了 4 尺，东堤却更需要先处理。河防图的「余量最小」比较各段折算后的余量。堤段另标综合险度。</p>
+<p>再引入<strong>浸透</strong>和<strong>暗患</strong>。浸透是堤土的湿软程度，按 0–100 记。暗患是内部渗漏、裂缝的综合值，范围 0–1，亲勘回报会留下当时的轻、中、重等级。河防图的综合险度则随当前余量、湿软和暗患更新。 低、中、高按当前堤况折算的日风险分档，分界为 0.15% 和 2%。抽险仍逐小时进行。若东堤暗患涨到 0.50，单是暗患就从余量里吃掉 2.25 尺。同时，暗患也直接进入决口概率。玩家可以<strong>加筑</strong>提高堤顶，也可以<strong>巡堤或压护</strong>清掉暗患。两种动作即使都让风险下降，改变的东西不同。</p>
+<p>余量到 0 表示水势贴到堤顶，继续上升就漫顶。决口每小时抽样，即使水还没越顶，湿堤和暗患也能引发溃决。低于堤顶的基础日风险 <code>b = 0.00008 + h × (0.0025 × 浸透比例² + 0.024 × 暗患²)</code>，其中 <code>h = clamp((迎水÷堤顶 − 0.72)÷0.28, 0, 1)</code>。新局余量进到 1.5 尺内，额外叠加 <code>(0.20 − b) × clamp(1 − 余量（丈）÷0.15, 0, 1)^4</code>，余量归零时接上 20%。越顶继续按 <code>0.20 + 0.65 × 越顶丈数</code>，实际先把日尺度数值限制到 0–0.97，再折成每小时概率 <code>1 − (1 − p)^(1/24)</code>。这解释了为何要在还剩几尺时就派人，也解释了为何面板上的「浸透 10」既不是十尺，也不是 10% 的决口率。这里的概率用于游戏调度。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L291" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 291 行">水势、初值与险段选择</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1431" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1431 行">决口抽样</a></p></section>
+<section class="chapter" aria-labelledby="二降雨洪峰和工期怎样推进"><h2 id="二降雨洪峰和工期怎样推进">二、降雨、洪峰和工期怎样推进<a class="anchor" href="#二降雨洪峰和工期怎样推进" aria-label="本节链接">#</a></h2>
+<p><strong>水自己会来。</strong> 每小时的本地入河量是 <code>[0.014 + 0.17 × max(雨势−0.55, 0) + 改道加量]÷24</code> 丈。雨势达到 0.70 时，本地一整天约添 0.0395 丈，即 0.395 尺。上游另有一笔来水，雨越积越多，这笔水越大。流域蓄雨指数每天更新为 <code>min(20, 0.94×昨日蓄雨 + 1.2×max(雨势−0.50,0))</code>。计划洪峰先乘 0.65，再随蓄雨放大，小水头多在 12:00 一次到，大水头分 07:00 的 42% 和 16:00 的 58%。例如第 7 日计划基量 0.26 丈，有 07:00 与 16:00 两场来水。随机雨、随机水头、清晨有机会出现的新暗患，都会改变这一局的实情。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1780" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1780 行">雨势与洪峰参数</a></p>
+<p><strong>堤自己会变。</strong> 每夜先按 <code>7×雨势−4</code> 更新浸透，再按 <code>(0.005+0.008×雨势+0.00025×更新后浸透)×该段土质系数</code> 计算堤高磨损。西、北、东、南堤土质系数依次为 1.00、1.05、1.20、1.10。缮完故堤使磨损乘 0.88。河水离堤顶不到约 8 尺时，暗患增长会加快，祭河守夜、缮完故堤和缓役会影响这个增速。堤段拟批和机制图可查土质及昨夜夜结实际损高。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1022" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1022 行">逐段夜结</a></p>
+<p>现在引入知县能调的<strong>班房和时间</strong>。河工、渡船、差房、你亲办各有一条排程，同一班同时只办一件，几班可并行。日常差令每日 3 道，发令时先扣资源，办到时才有效。亲勘、点仓、走访占你本人的时间，县案和邻函按自己的资源与期限受理。买塘报花 60 两、占差房 3 小时，回报后未来三日雨势预测的随机误差幅度从 0.13 降到 0.025，也有当日水头时点。假设 16:00 水来，你 11:00 派出一项五小时加筑，该时点水位先跳、工则随后完结，同小时的决口检查会用办结后的堤况。晚一小时发差，水头到时便只能看原堤。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/watch.rs#L6" target="_blank" rel="noopener" title="查看源码：game/src/watch.rs 第 6 行">汛簿班房与工期</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L638" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 638 行">塘报机制</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/main.rs#L717" target="_blank" rel="noopener" title="查看源码：game/src/main.rs 第 717 行">逐时结算顺序</a></p></section>
+<section class="chapter" aria-labelledby="三决口迁避和一条渡船"><h2 id="三决口迁避和一条渡船">三、决口、迁避和一条渡船<a class="anchor" href="#三决口迁避和一条渡船" aria-label="本节链接">#</a></h2>
+<p><strong>当一次决口发生，水患从堤段传进县城。</strong> 西、北、东、南堤各冲损主仓现粮的 30%、35%、22%、42%，全城疫势分别加 12、15、10、20，朝誉另扣 6。城中积水记成 8，今后每夜退 1，口门合龙和特定疏水任务也能减。决口段堤高减 1.2 丈、浸透至 100。来报另留决口前的折算水势、余量、浸透与暗患等级。东堤冲毁粮田会让米价即时乘 1.10，最高 1.40 两／石，实际前后价也写入这笔来报。河道水位还可能因为泄水骤降，所以「河面降了」和「城里安全了」可以在同一刻指向两个方向。</p>
+<p><strong>迁民会降低伤亡率。</strong> 东堤决口的基础伤亡率是 7%，已做过撤离时是 3%；若选徙民让水，这一率再乘 0.85；最后乘 <code>1−0.9×高地安置占比</code>，计入的占比最高 60%。假定全城 48,000 人、发生东堤溃决，其余条件固定。未迁时按 7% 为 3,360 人；常规迁民安置 4,800 人后，按 <code>48,000×3%×0.91</code> 约为 1,310 人。安置在县内的人仍吃主仓粮，高地安置一旦超过全城的 5%，会在病坊新增候诊上看到代价。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1458" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1458 行">决口与伤亡</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L2378" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 2378 行">迁民差务</a></p>
+<p><strong>接济和迁居各有回执。</strong> 新开局时，只开锅、送饭、探病或发柴的县案按各自效果结算，不再给高地新增安置人数。例「棚号画在门板上」，两处开锅发差支 190 石、20 两，调 6 人 3 小时，办结约接济 43 人份、民心 +2.8；高地一锅支 120 石，调 4 人 2 小时，约接济 26 人份、民心 +1.2。人份表示这次接济规模，各次可含同一户。认旧票支 45 石、调 3 人 2 小时，办结写入实住地址；有地址时，后来的「一排空碗」查访少 1 小时。大雨确实迫使人迁高、乘船撤离安顿时，仍按实增加安置人数。旧存档照开局规则续办。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/story_cases.rs#L144" target="_blank" rel="noopener" title="查看源码：game/src/story_cases.rs 第 144 行">棚号与赈灶选项</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/story.rs#L249" target="_blank" rel="noopener" title="查看源码：game/src/story.rs 第 249 行">安置、施粥与复查结算</a></p>
+<p><strong>南门把这种取舍压缩到一天。</strong> 第 12 日白天可花 75 两、8 人、占河工 3 小时把砖移到近埠。17:00 抢险开场，备过砖则运砖一小时，否则两小时；渡船接人要三小时，20:00 门洞进水，21:00 救人路断。备砖后可以 17:00–18:00 运砖、18:00–21:00 接人，完成两件；未备则两趟用时五小时，从 17:00 起无法按两处时限全部办完。北坡可另派 8 人，两小时引上至多 8 人；19:00 船仍空闲且无人接差，船娘会自行出发抢救 6 人。及时封门避免积水，有人上高地会增加安置，救齐 18 人还使民心 +4。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/gate.rs#L6" target="_blank" rel="noopener" title="查看源码：game/src/gate.rs 第 6 行">南门时限、费用与回报</a></p></section>
+<section class="chapter" aria-labelledby="四主仓高仓粮铺各记一笔账"><h2 id="四主仓高仓粮铺各记一笔账">四、主仓、高仓、粮铺各记一笔账<a class="anchor" href="#四主仓高仓粮铺各记一笔账" aria-label="本节链接">#</a></h2>
+<p><strong>主仓按人口发口粮。</strong> 开局 48,000 人，每人每夜扣 0.0064 石，即 307.2 石；32,000 石约够 104.17 夜。这个尺度把新局的基本口粮放在百日附近，任何赈粥、决口损仓、外调粮和收容人口都会打破账面刚好够吃的局面。多接 800 人，每夜多用 5.12 石。实际夜结时若发不满，当夜饥亡为人口的 0.4%，民心再 −3.2，病坊和疫势也会受影响。</p>
+<p><strong>高仓给主仓留一份防洪储备。</strong> 当天点仓后，每次可从主仓移 300 石，耗 6 名夫役、占差房 2 小时，并须给主仓留够当夜口粮。新局容量 1,800 石，存满要办六趟，约够开局 5.9 夜口粮。决口按比例冲损主仓时，高仓粮单独保全。缺粮时发令启封，差房 1 小时后将高仓存粮全部拨回主仓。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L711" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 711 行">容量规则</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/magistrate.rs#L190" target="_blank" rel="noopener" title="查看源码：game/src/magistrate.rs 第 190 行">转仓资格</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/magistrate.rs#L252" target="_blank" rel="noopener" title="查看源码：game/src/magistrate.rs 第 252 行">启封结算</a></p>
+<p><strong>市粮是粮铺周转天数。</strong> 起始 10 日，第 17 日开始按到货状况结算。正常一夜约 +1 日，流域雨量和当天雨势同时偏高时可变成 −1.02 日。积水 −1.8，罢市 −2.1，这两项优先。一般到货或阻航时，商贾信任 &lt;42 再少 0.40 日，62–78 加 0.48 日。市粮 ≤5 日便可能来预警；≤0.75 日记一夜断供；缺货伴随高价会把全城民心、流民信任、商税一起拖低。举例，主仓明明还有 8,000 石，若铺面断货，百姓照样买不到米。可用主仓 1,400 石平粜使铺面补最多 5 日周转，也可让邻境采购的主仓粮与商贾履约的「搭船米」同船到岸。普通采购补 2,200 石到主仓，搭船米才额外补市粮。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L746" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 746 行">发粮、粮价和夜结</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/magistrate.rs#L183" target="_blank" rel="noopener" title="查看源码：game/src/magistrate.rs 第 183 行">高仓</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/accord.rs#L110" target="_blank" rel="noopener" title="查看源码：game/src/accord.rs 第 110 行">商贾履约</a></p>
+<p><strong>粮铺有货时，米也可能贵到买不起。</strong> 新局米价超过 0.70 两／石时，在原有困顿上加 <code>0.25 × clamp((米价−0.70)÷0.20, 0, 1)</code>。例如粮铺还有至少 3 日周转粮，米价从 0.70、0.80 涨到 0.90，困顿约为 1.00、1.125、1.25，单就这一项，商税分别折减 24%、27%、30%。夜结也会扣民心和流民信任。赈粥可将后两项的损失乘 0.35。主仓宽裕时可平粜压价，主仓也紧时先核今夜口粮，再比较赈粥或与商贾议约搭船补市粮。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L797" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 797 行">困顿公式</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L2113" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 2113 行">商税结算</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/risk.rs#L355" target="_blank" rel="noopener" title="查看源码：game/src/risk.rs 第 355 行">市粮预警与差务</a></p></section>
+<section class="chapter" aria-labelledby="五病坊连着劳役库银连着市场"><h2 id="五病坊连着劳役库银连着市场">五、病坊连着劳役，库银连着市场<a class="anchor" href="#五病坊连着劳役库银连着市场" aria-label="本节链接">#</a></h2>
+<p><strong>候诊是排队的人数，疫势是健康危机指数。</strong> 每夜最多接诊 8 人。新增有 2 人的底数，积水额外来 12 人；安置超过 5% 时加 6–13 人。第 17 日起，蓄雨达到 1.05 且雨势≥0.65 时加 7 人，雨势≥0.70 时加 10 人。接纳灾户、当夜缺粮、买不起米和已有疫势还会加进不同部分。你能做两类干预。施药直接加诊最多 32 人、疫势减最多 20 点；分棚让之后三夜由积水、拥挤、湿冷引起的新增减半，并先减 3 点疫势。施药办完后要继续看每夜进来的病人。城中明细会同时显示分棚缓增和赈粥供食各余几夜，今晚算第一夜。</p>
+<p><strong>积压会把病坊的事传到堤工。</strong> 到 18 人待诊，次晨少到 4 人，以后每多 5 名待诊再少 1 人，最多少 12 人。待诊连续两夜都在 26 人以上或等于 26 人，从第二夜起每夜额外加 0.18–0.75 点疫势、减 0.35 民心。若夜结更新后疫势超过 48，病亡数为 <code>当时人口 ×（疫势−48）×0.00007</code>。例如人口 48,000、疫势 60，约病亡 40 人。人口少了，下一夜用粮也少，但可调夫役的基数与结局的人口评价都受损。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L845" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 845 行">病坊与疫势</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/main.rs#L956" target="_blank" rel="noopener" title="查看源码：game/src/main.rs 第 956 行">次晨点役</a></p>
+<p><strong>疫势有单独的夜结账。</strong> 账上记录夜结前后疫势和实际记入的因素。平常出入与自缓的净项为 −0.29 点，街巷积水加 1.10、当夜口粮不足加 0.80、开门接纳灾户加 0.30、高地安置拥挤加 0.25、退守内城加 0.45。第 24 日起，满足积水或拥挤且分棚未生效时，还会再加 0.65 或 0.40。候诊连续积压另有加项。入夜后的状态可能已经变化，查涨跌缘由时以相应日期的夜结记录为准。</p>
+<p><strong>疫势高了，还会拖累街市。</strong> 疫势超过 48 会有病亡，超过 50 时商税乘 0.85。第 11 版把另一道门槛从 60 调到 55，夜结疫势超过 55 时再减民心 0.8、商贾信任 0.4。病坊预警会指出预计越过的门槛，并给出施药工期。派差时先看能否在夜结前办成。积水、棚户拥挤或粮贵造成的新增还要继续处理。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1182" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1182 行">重疫结算</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/risk.rs#L455" target="_blank" rel="noopener" title="查看源码：game/src/risk.rs 第 455 行">病坊预警</a></p>
+<p><strong>库银是各项救灾争用的支付能力。</strong> 现行整城局子正商税以 120 两为底，退守内城降为 46 两，先乘 <code>0.55 + 0.006×民心</code>，再吃商贾、士绅、积水、疫势、市面等逐项乘数。假定民心 62、其它条件中性，税是 110.64 两。同样的民心若市街积水持续到收税时，为 44.26 两；若又在罢市，则约 19.92 两。假如同日还米贵缺货，收入会进一步打折。每夜在库银下读到实收及原因。第 34 日「漕粮催科」由开封府转文，县里照额从县仓交 2,600 石，随文入账运费 900 两，由承运人送京仓。这笔拨款与每天商税分开。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L2113" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 2113 行">商税公式</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/events.rs#L233" target="_blank" rel="noopener" title="查看源码：game/src/events.rs 第 233 行">漕粮催科的三项选择</a></p></section>
+<section class="chapter" aria-labelledby="六五方邻县和朝廷怎样参与救灾"><h2 id="六五方邻县和朝廷怎样参与救灾">六、五方、邻县和朝廷怎样参与救灾<a class="anchor" href="#六五方邻县和朝廷怎样参与救灾" aria-label="本节链接">#</a></h2>
+<p><strong>全城民心和五方信任分别记账。</strong> 民心反映全城秩序，也改动商税与次晨出工。士绅、农户、商贾、流民（界面也称棚户）、河工的信任主要改变自己能掌握的渠道。比如商贾 &gt;62 时购粮价乘 0.90、商税乘 1.12；超过 78 又把购粮价再乘 1.18。加价和协助可以并存。所以「把某一家关系拉满」未必仍对县里合算。</p>
+<p><strong>信任、人情、旧怨各有用途。</strong> 信任是 0–100 的合作条件。人情是可用次数，换到眼下的银粮、人手和情报，通融一次扣该方信任 3；旧怨是将来可能来讨的事。五方议事的「立约」另有期限，县里可先领对方垫付，实际办完承诺才销约。联呈则由两方发起，开始后看限期和条件，没办好会改变市场、抢去钱粮或拖慢堤工。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L509" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 509 行">人情与旧怨</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/accord.rs#L16" target="_blank" rel="noopener" title="查看源码：game/src/accord.rs 第 16 行">五方立约</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1311" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1311 行">联呈判定</a></p>
+<p><strong>邻县把三条地理关系转成可办的交换。</strong> 陈留在东路互报水位、协助过渡；封丘在北岸会防、续夜班口粮；中牟在西路接应人、疏积水。全应付出资源和班房，完工时该县关系 +7、朝誉 +2；半应通常少占本县工料，关系 +3、朝誉 +1；依限辞复关系 −2，逾期关系 −5、朝誉 −1。满足本县条件时还能主动开议。有塘报可联络陈留同测，积水达到 1.2 可邀中牟会工。来函尚未出现、当前没有待回复来函且离下一次往来窗口不超过两天时，才会出现对应按钮。有些后续要求取决于既往实际合作。例如封丘会防须全应才建立合作记录，之后北堤浸透至少 48 或有近日洪峰，才有机会接到续送工食的来函。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/neighbor_cases.rs#L36" target="_blank" rel="noopener" title="查看源码：game/src/neighbor_cases.rs 第 36 行">六件来函与生效代码</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/neighbors.rs#L477" target="_blank" rel="noopener" title="查看源码：game/src/neighbors.rs 第 477 行">邻县的辞复和采纳时点</a></p>
+<p><strong>朝誉是上级对县政的评价。</strong> 朝誉 45 是递请赈奏的门槛，60、65 为拨付档。请赈花差房工期，之后朝誉 −9；输粟助漕花主仓 900 石与一班船，新局办结后朝誉 +6，旧局仍 +9。御史巡查可换急需的银粮，也可能埋下查问。第 26 日起，朝誉达到 76 时可能接到「府衙催拨河工粮」。若照额，县仓出 2,000 石，派工 8 人，工运费 600 两入账。按府文折补则出粮 1,000 石、银 300 两；请求缓拨用 200 两核账与送文。朝誉低于 15 可直接罢官，低于 30 会把本可「完城」的局降为「守城」。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1769" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1769 行">请赈档位</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/events.rs#L1344" target="_blank" rel="noopener" title="查看源码：game/src/events.rs 第 1344 行">上级调粮</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1561" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1561 行">结局判定</a></p></section>
+<section class="chapter" aria-labelledby="七同一座城为何每天都能发生不同的事"><h2 id="七同一座城为何每天都能发生不同的事">七、同一座城为何每天都能发生不同的事<a class="anchor" href="#七同一座城为何每天都能发生不同的事" aria-label="本节链接">#</a></h2>
+<div class="table-wrap" data-table="0"><table class="table-summary">
+<thead>
+<tr>
+  <th>发生的方式</th>
+  <th>例子</th>
+  <th>与盘面的联系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>固定日程</td>
+  <td>第 12 日南门、第 24 日疫病主线、第 34 日催漕、每 20 日五方堂议</td>
+  <td>日期负责出题，选项和办结决定付什么、改哪些账。例如第 24 日疫病剧幕有日程，本局病坊爆满仍看实际候诊。</td>
+</tr>
+<tr>
+  <td>进入事件窗时抽取</td>
+  <td>横裂、守卒索饷、仓粮生霉、游医等</td>
+  <td>候选须在各自日窗内且未出现。通常在 15:00 有 42% 的抽取机会，还要看有没有更优先的事。同一洪水险象也可能完全由堤况触发。</td>
+</tr>
+<tr>
+  <td>达到真实状态或约定时限</td>
+  <td>决口、断供、待诊、联呈、单方离心、邻县来函</td>
+  <td>条件值真的计算，也会被玩家干预。与固定戏同属一个主题的事件，各自有触发口径。</td>
+</tr>
+<tr>
+  <td>之前的决定排出回文</td>
+  <td>劝分后富户反应、平粜后倒卖、送礼后查问</td>
+  <td>后续排入待办，到了日期仍需在事件时序中出场。</td>
+</tr>
+<tr>
+  <td>在可办理期限内来案</td>
+  <td>34 宗县案</td>
+  <td>固定日窗内看前案、手续或盘面，设兜底日期的案可在之后来报。县案每日最多一宗新的，6:00–16:00 按期限择先；来后看证物、签办、回报或逾期。</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，县案里先把渡路查清，可给后来的县案船差省 1 小时；船脚旧欠会让它多 1 小时。第 24 案的工钱未妥善处理，可使次晨少 12 名夫役；第 21 案可清船脚旧欠，第 24 或 30 案可清工钱与扣班。这就是文书、证物和人物关系影响下一轮操作的方式。县案第 24 <strong>案</strong>不是第 24 <strong>日</strong>，二者看不同字段。逐案的全部动作、条件和剧情来源可顺案名回查。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/main.rs#L1110" target="_blank" rel="noopener" title="查看源码：game/src/main.rs 第 1110 行">事件时钟</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/story.rs#L121" target="_blank" rel="noopener" title="查看源码：game/src/story.rs 第 121 行">县案办结与逾期</a> · <span class="localdoc" title="本地核对文档《百日雨_逐场对白与决断核对.md》，未随公网站点发布">逐场对白与决断</span></p>
+<p><strong>谁先占用事件窗口。</strong> 河势未定的决口优先，其次是到时的固定剧情、此前决策排出的回文。御史在 10:00 检查，朝命在 11:00 检查，之后还有逢二十日堂议，势倾在 12:00、五方专线在 13:00。到 15:00 仍有机会进入本日日窗候选池，概率为 42%。县案和邻县往来有各自的调度。34 宗县案的逐案出现日及频次，可用同版本的<span class="localdoc" title="本地核对文档《百日雨_全机制核查.md》，未随公网站点发布">正局记录</span>回看。例如此前 120 局中，第 32 案仅在第 100 日出现，实际见于 111 局。</p>
+<p><strong>旧存档的研究口径。</strong> 早期平衡的正常税基为 72 两、退守内城为 28 两，堤顶上限为 9.2 丈。后续版本先调到 120／46 两和 10.6 丈，再分批加入市粮周转、病坊和市况压力。第 9 版及更早存档续办时沿用原来的输粟回誉和决口判率，第 10 版采用贴顶风险与输粟回誉调整。第 11 版开始采用上文的高米价、扩高仓与重疫及市规则。第 10 版仍按高仓 600 石、困顿折税最多 24%、疫势超过 60 额外扣民心和商贾信任续玩。第 12 版起加入劳役联呈回批，第 13 版区分赈济人份与安置人口，第 14 版起部分剧情施粥更新三夜救急记录。第 15 版规定陆路和一般文书不再分别视作航路、实住地址，折银也须实际有市粮可买。更早的粮市制度按各自存档版本还原。比较不同版本的触发率前，应先核对起局规则。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/progress.rs#L64" target="_blank" rel="noopener" title="查看源码：game/src/progress.rs 第 64 行">存档规则映射</a></p></section>
+<section class="chapter" aria-labelledby="八从哪里看正在发生什么"><h2 id="八从哪里看正在发生什么">八、从哪里看正在发生什么<a class="anchor" href="#八从哪里看正在发生什么" aria-label="本节链接">#</a></h2>
+<div class="table-wrap" data-table="1"><table class="table-summary">
+<thead>
+<tr>
+  <th>玩家看见的层</th>
+  <th>给玩家的证据</th>
+  <th>到哪里看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>读数</td>
+  <td>当下已实际写入的水位、最险段、库存、米价、候诊、朝誉</td>
+  <td>汛情和资源条、城中明细、五方议事、邻县簿。点堤段可拆折算水势，点疫势账可追到当夜实结。</td>
+</tr>
+<tr>
+  <td>预估</td>
+  <td>按现有雨情、堤况、钱粮和已派差务，推算何时出现可预见的问题</td>
+  <td>「眼下优先」与「另外可看」。频繁显示较多风险并在新急险截停，适中主要保留急险和少数当下建议，较少保留已发生来报。档位影响何时被提醒。</td>
+</tr>
+<tr>
+  <td>来报</td>
+  <td>已到的洪峰、缺货、候诊、邻函、县案与未决事件</td>
+  <td>来报、案头、汛情预警</td>
+</tr>
+<tr>
+  <td>实际结果</td>
+  <td>发差、回报时点、数值变动、子正实收与次晨点役，以及决口前堤况与昨夜疫势归因</td>
+  <td>「最新回报」、县案归卷、钱粮账、奏报、交接</td>
+</tr>
+<tr>
+  <td>历史解释</td>
+  <td>原文、机构、名词、地名与游戏如何改编</td>
+  <td>行内释义、河防星图、祥符舆图、史料志、作品核验</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐时顺序是<strong>先记本小时来水 → 再结到点的差务 → 检查决口 → 子正核失约、各项夜结及邻县往来 → 判定结局或点次晨的役</strong>。夜结内，粮市先算周转和价格，再发主仓口粮；随后算病坊、民心、人口与税，再处理部分旧怨和联呈。若街上仅余 1 点积水，该夜粮市和病坊仍按有积水计算，积水随后退净，收税时便可免去积水乘数。夜里新发生的罢市也会从后续结算传入税收。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/main.rs#L717" target="_blank" rel="noopener" title="查看源码：game/src/main.rs 第 717 行">主时钟</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/risk.rs#L534" target="_blank" rel="noopener" title="查看源码：game/src/risk.rs 第 534 行">风险推算</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/assets/guide/attention.js#L229" target="_blank" rel="noopener" title="查看源码：game/assets/guide/attention.js 第 229 行">三档提示</a></p>
+<p>压力从天气来，知县掌握的则是<strong>能否更早知道、能否及时派人、能否付得起、办完后能否承担下一层代价</strong>。以下几条线会反过来改变下一轮守堤的能力。箭头表示有明确结算或派差约束，其中部分路径还要跨过表中门槛。</p>
+<figure class="diagram" id="diagram">
+<div class="diagram-head">
+  <ul class="diagram-legend" aria-label="节点分类">
+    <li><i class="sw sw-risk"></i>天气与堤防</li>
+    <li><i class="sw sw-city"></i>县城与民生</li>
+    <li><i class="sw sw-gov"></i>县政与钱粮</li>
+    <li><i class="sw sw-end"></i>结局判定</li>
+  </ul>
+  <button type="button" class="diagram-zoom" id="diagramZoom" aria-pressed="false">放大查看</button>
+</div>
+<div class="diagram-scroll" id="diagramScroll">
+<svg class="diagram-svg" viewBox="0 0 1400 800" role="group" aria-label="降雨、水患、钱粮、差务之间的连锁关系图">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#8c9788"/></marker>
+<marker id="arrow-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#875033"/></marker>
+</defs>
+<g class="edges">
+<path class="edge" data-a="A" data-b="B" d="M190,68 H240" marker-end="url(#arrow)"/>
+<path class="edge" data-a="B" data-b="C" d="M436,68 H560" marker-end="url(#arrow)"/>
+<path class="edge" data-a="B" data-b="D" d="M335,96 V160" marker-end="url(#arrow)"/>
+<path class="edge" data-a="C" data-b="E" d="M710,68 H840" marker-end="url(#arrow)"/>
+<path class="edge" data-a="C" data-b="F" d="M660,96 C660,132 900,132 900,160" marker-end="url(#arrow)"/>
+<path class="edge" data-a="E" data-b="G" d="M1026,68 H1160" marker-end="url(#arrow)"/>
+<path class="edge" data-a="E" data-b="F" d="M950,96 V160" marker-end="url(#arrow)"/>
+<path class="edge" data-a="F" data-b="G" d="M1026,188 H1100 V124 H1220 V96" marker-end="url(#arrow)"/>
+<path class="edge" data-a="F" data-b="H" d="M900,216 V292" marker-end="url(#arrow)"/>
+<path class="edge" data-a="D" data-b="N" d="M430,188 H560" marker-end="url(#arrow)"/>
+<path class="edge" data-a="O" data-b="N" d="M315,292 V244 H700 V216" marker-end="url(#arrow)"/>
+<path class="edge" data-a="N" data-b="F" d="M740,188 H840" marker-end="url(#arrow)"/>
+<path class="edge" data-a="G" data-b="I" d="M1300,96 V292" marker-end="url(#arrow)"/>
+<path class="edge" data-a="I" data-b="J" d="M1300,348 V396 H1370 V588 H1046" marker-end="url(#arrow)"/>
+<path class="edge" data-a="H" data-b="J" d="M900,348 V560" marker-end="url(#arrow)"/>
+<path class="edge" data-a="J" data-b="K" d="M980,560 C1020,500 1120,495 1220,476" marker-end="url(#arrow)"/>
+<path class="edge" data-a="K" data-b="E" d="M1180,420 V384 H1080 V200 C1080,140 1040,115 1000,96" marker-end="url(#arrow)"/>
+<path class="edge" data-a="K" data-b="F" d="M1160,460 C1070,460 1050,320 1000,216" marker-end="url(#arrow)"/>
+<path class="edge" data-a="J" data-b="B" d="M880,560 V520 H20 V124 H215 V68 H240" marker-end="url(#arrow)"/>
+<path class="edge" data-a="J" data-b="L" d="M860,578 H666" marker-end="url(#arrow)"/>
+<path class="edge" data-a="L" data-b="J" d="M666,600 H860" marker-end="url(#arrow)"/>
+<path class="edge" data-a="L" data-b="M" d="M570,616 V682 H810 V734 H860" marker-end="url(#arrow)"/>
+<path class="edge" data-a="D" data-b="M" d="M300,216 V244 H450 V748 H860" marker-end="url(#arrow)"/>
+<text class="edge-label" data-a="B" data-b="C" x="498" y="59" text-anchor="middle">溃决或南门进水</text>
+<text class="edge-label" data-a="B" data-b="D" x="347" y="134" text-anchor="start">溃决</text>
+<text class="edge-label" data-a="E" data-b="G" x="1093" y="59" text-anchor="middle">高价与缺货增加困顿</text>
+<text class="edge-label" data-a="E" data-b="F" x="964" y="121" text-anchor="start">买不起米</text>
+<text class="edge-label" data-a="E" data-b="F" x="964" y="135" text-anchor="start">也会增加候诊</text>
+<text class="edge-label" data-a="F" data-b="G" x="1160" y="116" text-anchor="middle">高疫势折税、拖累民心</text>
+<text class="edge-label" data-a="F" data-b="H" x="912" y="258" text-anchor="start">次晨少到役</text>
+<text class="edge-label" data-a="O" data-b="N" x="508" y="236" text-anchor="middle">启封补回主仓，减轻压力</text>
+<text class="edge-label" data-a="N" data-b="F" x="790" y="179" text-anchor="middle">当夜粮不够</text>
+<text class="edge-label" data-a="J" data-b="K" x="1078" y="522" text-anchor="middle">买粮、平粜、分棚、施药</text>
+<text class="edge-label" data-a="J" data-b="B" x="450" y="511" text-anchor="middle">修堤、分洪、迁避</text>
+<text class="edge-label" data-a="J" data-b="L" x="763" y="570" text-anchor="middle">兑现或失约</text>
+<text class="edge-label" data-a="L" data-b="J" x="763" y="613" text-anchor="middle">工价、援助、文报与考核</text>
+</g>
+<g class="nodes">
+<g class="node node-risk" data-n="A" tabindex="0" role="img" aria-label="节点：降雨与上游洪峰；悬停或聚焦可看与它相连的环节"><rect x="30" y="40" width="160" height="56" rx="9"/><text x="110.0" y="72.8" text-anchor="middle">降雨与上游洪峰</text></g>
+<g class="node node-risk" data-n="B" tabindex="0" role="img" aria-label="节点：迎水、堤顶余量、暗患；悬停或聚焦可看与它相连的环节"><rect x="240" y="40" width="196" height="56" rx="9"/><text x="338.0" y="72.8" text-anchor="middle">迎水、堤顶余量、暗患</text></g>
+<g class="node node-city" data-n="C" tabindex="0" role="img" aria-label="节点：城内积水；悬停或聚焦可看与它相连的环节"><rect x="560" y="40" width="150" height="56" rx="9"/><text x="635.0" y="72.8" text-anchor="middle">城内积水</text></g>
+<g class="node node-city" data-n="E" tabindex="0" role="img" aria-label="节点：粮铺少到货 · 米价涨；悬停或聚焦可看与它相连的环节"><rect x="840" y="40" width="186" height="56" rx="9"/><text x="933.0" y="72.8" text-anchor="middle">粮铺少到货 · 米价涨</text></g>
+<g class="node node-gov" data-n="G" tabindex="0" role="img" aria-label="节点：民心 · 商税；悬停或聚焦可看与它相连的环节"><rect x="1160" y="40" width="180" height="56" rx="9"/><text x="1250.0" y="72.8" text-anchor="middle">民心 · 商税</text></g>
+<g class="node node-city" data-n="D" tabindex="0" role="img" aria-label="节点：人口与仓粮损失；悬停或聚焦可看与它相连的环节"><rect x="240" y="160" width="190" height="56" rx="9"/><text x="335.0" y="192.8" text-anchor="middle">人口与仓粮损失</text></g>
+<g class="node node-city" data-n="N" tabindex="0" role="img" aria-label="节点：主仓口粮压力；悬停或聚焦可看与它相连的环节"><rect x="560" y="160" width="180" height="56" rx="9"/><text x="650.0" y="192.8" text-anchor="middle">主仓口粮压力</text></g>
+<g class="node node-city" data-n="F" tabindex="0" role="img" aria-label="节点：病坊待诊与疫势；悬停或聚焦可看与它相连的环节"><rect x="840" y="160" width="186" height="56" rx="9"/><text x="933.0" y="192.8" text-anchor="middle">病坊待诊与疫势</text></g>
+<g class="node node-city" data-n="O" tabindex="0" role="img" aria-label="节点：高仓存粮；悬停或聚焦可看与它相连的环节"><rect x="240" y="292" width="150" height="56" rx="9"/><text x="315.0" y="324.8" text-anchor="middle">高仓存粮</text></g>
+<g class="node node-gov" data-n="H" tabindex="0" role="img" aria-label="节点：可调夫役；悬停或聚焦可看与它相连的环节"><rect x="840" y="292" width="160" height="56" rx="9"/><text x="920.0" y="324.8" text-anchor="middle">可调夫役</text></g>
+<g class="node node-gov" data-n="I" tabindex="0" role="img" aria-label="节点：库银；悬停或聚焦可看与它相连的环节"><rect x="1160" y="292" width="180" height="56" rx="9"/><text x="1250.0" y="324.8" text-anchor="middle">库银</text></g>
+<g class="node node-gov" data-n="K" tabindex="0" role="img" aria-label="节点：粮市与病坊干预；悬停或聚焦可看与它相连的环节"><rect x="1160" y="420" width="186" height="56" rx="9"/><text x="1253.0" y="452.8" text-anchor="middle">粮市与病坊干预</text></g>
+<g class="node node-gov" data-n="J" tabindex="0" role="img" aria-label="节点：能签办的差务；悬停或聚焦可看与它相连的环节"><rect x="860" y="560" width="186" height="56" rx="9"/><text x="953.0" y="592.8" text-anchor="middle">能签办的差务</text></g>
+<g class="node node-gov" data-n="L" tabindex="0" role="img" aria-label="节点：五方、邻县、朝廷；悬停或聚焦可看与它相连的环节"><rect x="480" y="560" width="186" height="56" rx="9"/><text x="573.0" y="592.8" text-anchor="middle">五方、邻县、朝廷</text></g>
+<g class="node node-end" data-n="M" tabindex="0" role="img" aria-label="节点：提前败局或百日结报；悬停或聚焦可看与它相连的环节"><rect x="860" y="710" width="200" height="56" rx="9"/><text x="960.0" y="742.8" text-anchor="middle">提前败局或百日结报</text></g>
+</g>
+</svg>
+</div>
+<figcaption>按原文流程图重绘。悬停或点选（键盘聚焦）一个节点，会亮起与它直接相连的箭头和环节；图上可左右滑动，也可“放大查看”。</figcaption>
+<details class="mermaid-src"><summary>查看原 Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;降雨与上游洪峰&quot;] --&gt; B[&quot;迎水、堤顶余量、暗患&quot;]
+    B --&gt;|&quot;溃决或南门进水&quot;| C[&quot;城内积水&quot;]
+    B --&gt;|&quot;溃决&quot;| D[&quot;人口与仓粮损失&quot;]
+    C --&gt; E[&quot;粮铺少到货 · 米价涨&quot;]
+    C --&gt; F[&quot;病坊待诊与疫势&quot;]
+    E --&gt;|&quot;高价与缺货增加困顿&quot;| G[&quot;民心 · 商税&quot;]
+    E --&gt;|&quot;买不起米也会增加候诊&quot;| F
+    F --&gt;|&quot;高疫势折税、拖累民心&quot;| G
+    F --&gt;|&quot;次晨少到役&quot;| H[&quot;可调夫役&quot;]
+    D --&gt; N[&quot;主仓口粮压力&quot;]
+    O[&quot;高仓存粮&quot;] --&gt;|&quot;启封补回主仓，减轻压力&quot;| N
+    N --&gt;|&quot;当夜粮不够&quot;| F
+    G --&gt; I[&quot;库银&quot;]
+    I --&gt; J[&quot;能签办的差务&quot;]
+    H --&gt; J
+    J --&gt;|&quot;修堤、分洪、迁避&quot;| B
+    J --&gt;|&quot;买粮、平粜、分棚、施药&quot;| K[&quot;粮市与病坊干预&quot;]
+    K --&gt; E
+    K --&gt; F
+    L[&quot;五方、邻县、朝廷&quot;] --&gt;|&quot;工价、援助、文报与考核&quot;| J
+    J --&gt;|&quot;兑现或失约&quot;| L
+    D --&gt; M[&quot;提前败局或百日结报&quot;]
+    L --&gt; M</code></pre></details>
+</figure></section>
+<section class="chapter" aria-labelledby="九连锁表"><h2 id="九连锁表">九、连锁表<a class="anchor" href="#九连锁表" aria-label="本节链接">#</a></h2>
+<p>从第一列找到变动的读数或发生的事情，横着读它当场改了什么、后来会传到哪里。<strong>立即</strong>指状态已写入，<strong>办结</strong>指等班房回报，<strong>夜结</strong>指子正处理，<strong>条件</strong>指还须过门槛。百分号用于比例；「点」是界面分值；本表保留游戏单位。各横行可以接起来读。</p>
+<div class="table-filter"><label for="chainFilterInput">筛选连锁表</label><input id="chainFilterInput" type="search" autocomplete="off" placeholder="如：决口、平粜、联呈、朝誉…"><span id="chainCount" class="filter-count" aria-live="polite">共 50 条</span><button type="button" id="chainFilterClear" class="filter-clear" hidden>清空</button></div><div class="table-wrap" data-table="2"><table class="table-chain" id="chain-table">
+<thead>
+<tr>
+  <th>从一个变动出发</th>
+  <th>当场或到时怎样计算</th>
+  <th>下一笔账、事件或约束</th>
+  <th>玩家到哪里核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>本地雨势上升</td>
+  <td>小时水量上升；每夜浸透随雨势增加，堤高磨损</td>
+  <td>余量缩小 → 暗患增长、决口机会变大；过中期湿雨线还会增加候诊</td>
+  <td>水位、四段堤况、病坊原因</td>
+</tr>
+<tr>
+  <td>流域蓄雨指数升高</td>
+  <td>放大之后的洪峰；第 17 日起，蓄雨 ≥1.25 且当前预估雨势 ≥0.64 时，通常到货变阻航</td>
+  <td>市粮从每夜基准 +1.00 转 −1.02，再看粮行是否愿垫船脚</td>
+  <td>塘报、粮价预警、市粮周转</td>
+</tr>
+<tr>
+  <td>上游水头到达</td>
+  <td>在计划时点直接抬升河水位</td>
+  <td>四段余量同减，最险段可能变；水逼到 5.5 尺内会有急报，实际抽险值另算</td>
+  <td>汛情、水报回执</td>
+</tr>
+<tr>
+  <td>塘报生效或期满</td>
+  <td>买报完工加三日有效期，预测误差缩小；每天扣 1 日</td>
+  <td>可在水头到前比较工期、移船、暂缓挂缆，回报到时才更新视野</td>
+  <td>塘报有效期、洪峰预估、购报回执</td>
+</tr>
+<tr>
+  <td>某段堤身浸透上升</td>
+  <td>入夜增加堤高磨损；本小时加大决口概率中的浸透项</td>
+  <td>湿软会让接下来更难守，巡护可降低浸透</td>
+  <td>四段堤况、巡堤回执</td>
+</tr>
+<tr>
+  <td>某段裂缝、管涌等暗患增长</td>
+  <td>折成局部水势并增加抽险值；北堤横裂来报时可立即把暗患抬至至少 0.38</td>
+  <td>风险可能先于漫顶出现；再压未实新土也可能雪上加霜</td>
+  <td>勘验、河工来报、余量变化</td>
+</tr>
+<tr>
+  <td>勘验、巡堤、险脚压护</td>
+  <td>亲勘取得现场情报；普通巡堤把四段暗患乘 0.25、浸透各减 12；压护指定段暗患 −0.32、浸透 −6</td>
+  <td>查到并处理险脚可守住同段；亲勘可开拟批或推进案件、履约</td>
+  <td>堤段回报、县案、五方约定</td>
+</tr>
+<tr>
+  <td>选段加筑</td>
+  <td>办结加高指定堤段，受堤顶上限 10.6 丈约束，湿度约减 4 点并新增暗患</td>
+  <td>余量提高；两日内再压新土，实际增高只乘 0.60，还添额外暗患</td>
+  <td>拟批、堤高和回报</td>
+</tr>
+<tr>
+  <td>浚河束水或开渠分洪</td>
+  <td>浚河通常退 2.8 尺、各段堤顶降最多 0.3 尺；开渠通常退 5.0 尺，特定方略 6.6 尺、疫势 +2、米价 ×1.01 或 ×1.02</td>
+  <td>水位下降使各段更从容；开渠的粮价与卫生代价传入市场和病坊。河工不配合会减效果</td>
+  <td>汛情、拟批、实际回报</td>
+</tr>
+<tr>
+  <td>祭河后河工守夜</td>
+  <td>民心 +8，已有暗患的夜间增长连续两夜乘 0.35</td>
+  <td>暗患扩展放缓，仍要看洪峰和现场；另改农户、士绅和河工信任</td>
+  <td>祭河回报、守夜与堤况</td>
+</tr>
+<tr>
+  <td>决口</td>
+  <td>当小时损人口、主仓、民心、朝誉，加疫势，城内积水置 8；溃段变矮、变湿，东段另涨米价 10%</td>
+  <td>待诊、买粮税入、渡船调度同时受压；需要定河势，第二次决口可当场结束</td>
+  <td>决口急报、钱粮账、河势选择</td>
+</tr>
+<tr>
+  <td>已决后改走新河</td>
+  <td>银 −600、役 −38、堤高各 +1.4 丈、河水 −0.6 丈，民心 −4、朝誉 −3</td>
+  <td>此后按每天等效多 0.012 丈的本地涨水计算；约五日后有新河回文</td>
+  <td>河势决定、四段堤、未了之事</td>
+</tr>
+<tr>
+  <td>挽归故道或弃外郭</td>
+  <td>故道耗银 1,500、夫 50，水 −1.2 丈、堤各 +0.3、人口减 1.5%、民心 −8、朝誉 +5；弃外郭则人口减 5%、民心 −12、疫势 +8、朝誉 −7、堤各 +1.6、水 −0.9</td>
+  <td>故道免额外急流；弃外郭有额外急流、每夜额外加 0.45 点疫势，商税基额跌到 46</td>
+  <td>河势决断单、税账、夜结</td>
+</tr>
+<tr>
+  <td>决口未合龙</td>
+  <td>新规则下，敞开的同一段暂时跳过决口判定</td>
+  <td>其他三段仍会判溃。合龙后该段重新纳入检查，再决一次可提前结报</td>
+  <td>口门急报、堤段预警</td>
+</tr>
+<tr>
+  <td>挂缆、验漏、合龙</td>
+  <td>先定河势；挂缆用 2 垛、基价 180 两、18 人、8 小时；巡堤验漏 2 小时；最后用 1 垛、基价 85 两、10 人、4 小时</td>
+  <td>水回到该段堤顶以下不足 1 尺时，缆料可能走失；合龙成功堤高 +2.2 尺、浸透 −20、隐患 −0.35、积水 −3。决口次数仍记在总账上</td>
+  <td>堵口工序、工料与合龙回执</td>
+</tr>
+<tr>
+  <td>第 12 日砖未及时到</td>
+  <td>20:00 门洞进水，积水至少 2，南堤浸透 +10</td>
+  <td>即便之后堵上，进街的水仍会影响粮市、病坊和税</td>
+  <td>南门关卡及结报、下一夜记录</td>
+</tr>
+<tr>
+  <td>迁民或救人上高地</td>
+  <td>迁民差成时把约 10% 当前人口加入安置，普通迁民受已撤离限制；救援人数也入高地安置</td>
+  <td>决口少伤亡；安置超 5% 后新增候诊，需分棚。外县接人还会另增全城人口</td>
+  <td>高地安置、病坊、决口结报</td>
+</tr>
+<tr>
+  <td>城门接纳或暂拒</td>
+  <td>遇相关剧情可设接纳状态，或暂关收容 3 日；已接纳状态在非内城局的病坊新增 +4、疫势每夜 +0.30</td>
+  <td>第 9、18 日等夜结，开放收容且民心 &gt;56、流民信任 &gt;42，有 600–1,100 人来投；低民心也可带来离城</td>
+  <td>开闭城门回报、人口、夜账</td>
+</tr>
+<tr>
+  <td>全城人口多 800</td>
+  <td>主仓每夜多用 5.12 石；点役人口项约增 0.23 人，最后四舍五入</td>
+  <td>粮薄时守城与接纳灾户要一起算。安置是否拥挤要重新用安置人数除以全城人口</td>
+  <td>人口、口粮日用、夫役点名</td>
+</tr>
+<tr>
+  <td>主仓欠当夜口粮</td>
+  <td>仓归零，当夜新到候诊的缺粮项 +8，疫势项 +0.8；饥亡为当前人口 0.4%，民心 −3.2</td>
+  <td>人口、民心、夫役和商税的次轮表现会改变；可在夜前启高仓或赶采购船到岸</td>
+  <td>粮尽来报、钱粮账、病坊</td>
+</tr>
+<tr>
+  <td>把主仓粮存入高仓</td>
+  <td>先点仓并留够今夜口粮，落签扣主仓 300 石。差房两小时后高仓 +300，新局容量 1,800 石</td>
+  <td>主仓遭冲损时高仓粮单独保全。启封占差房一小时，此后把高仓存粮全部拨回主仓</td>
+  <td>衙内「高仓 · 备粮」、回执与双仓出入</td>
+</tr>
+<tr>
+  <td>街市积水、粮行罢市或少到货</td>
+  <td>每夜市粮分别按规则下滑；库存 ≤5 日起预警，≤0.75 日累一夜断供</td>
+  <td>周转 ≤3.5 且价 ≥0.46 有转涨来报；连断 ≥3 夜、价 ≥0.51 且无有效赈粥可发生米行聚众，民心、流民信任各 −2</td>
+  <td>米价、店粮、第一次断供与聚众来报</td>
+</tr>
+<tr>
+  <td>米价上涨或市粮下滑</td>
+  <td>原困顿 <code>min(1, max((米价−0.46)/0.24,0)+0.55×max((3−市粮)/3,0))</code>。新局另加 <code>0.25×clamp((米价−0.70)/0.20,0,1)</code></td>
+  <td>新局叠加高价项后，夜结民心最多 −1.8125、流民信任最多 −1.375，赈粥将这两项乘 0.35；本项商税乘数最低 0.70（旧局 0.76），困顿 ≥0.65 且无粥可额外来 3 名候诊（已缺主仓口粮时优先用缺粮项）</td>
+  <td>城中明细、账目、病坊原因</td>
+</tr>
+<tr>
+  <td>开仓平粜</td>
+  <td>发差主仓 −1,400 石，回报有售粮银、米价通常 ×0.90、周转 +5 日（上限 10），断供计数清零；商贾或士绅信任 &lt;32 时，售价和压价效果打折</td>
+  <td>缓解缺市粮、高价和聚众风险；调走主仓约 4.56 夜起始口粮，商贾信任 −5；还能引来粮行回文</td>
+  <td>拟批、平粜回执、粮市和账</td>
+</tr>
+<tr>
+  <td>邻境购粮及商贾同船履约</td>
+  <td>普通采购到岸主仓 +2,200 石、米价 ×1.02；同时兑商贾购粮约，则市粮 +3.5 日（封顶 10）、再将当时米价 ×0.94</td>
+  <td>往往可同时护两处粮源；先立约只给 260 两垫款，等买粮回来才有搭船米</td>
+  <td>渡船回报、钱粮账、销约</td>
+</tr>
+<tr>
+  <td>煮粥或添急粥</td>
+  <td>常规粥用 800 石、90 两、18 人；民心 +11、疫势 +3（流民信任 &lt;30 时分别 +5、+6）。急粥先走访，耗 220 石与 5 人，民心 +2、流民信任 +3</td>
+  <td>三日供食期内缓解米价困顿对民心的冲击并阻止该次「米行聚众」触发，铺面周转仍按供货结算</td>
+  <td>粥棚回报、期限、夜账</td>
+</tr>
+<tr>
+  <td>病坊夜间新来人数 &gt;8</td>
+  <td>八个接诊名额用满，超出的累到待诊；到 10 来报人多、到 26 来报积压</td>
+  <td>≥18 已影响次晨点役；第二夜仍 ≥26 会额外加疫势、减民心。疫势再高还会带来下一夜更多新增</td>
+  <td>新到／接诊／待诊、点役</td>
+</tr>
+<tr>
+  <td>分棚、施药、埋殓</td>
+  <td>分棚疫势 −3、防得住的新增减半三夜；施药加诊最多 32 人、疫势 −20、民心 +3；埋殓疫势 −12、民心 +4</td>
+  <td>分棚针对新增，施药针对现有候诊队列，埋殓直接改变疫势分值。选择还要看河工和差房是否空闲</td>
+  <td>拟批、回报、次夜病坊</td>
+</tr>
+<tr>
+  <td>疫势超过 48／50／55</td>
+  <td>&gt;48 夜间病亡；&gt;50 的商税乘 0.85；新局 &gt;55 每夜另减民心 0.8、商贾信任 0.4（旧局 &gt;60）</td>
+  <td>人口、税和合作一起下降；税短收可能推迟下一次施药、购粮或筑堤</td>
+  <td>急报、实收、五方关系</td>
+</tr>
+<tr>
+  <td>民心变化</td>
+  <td>影响税因子 <code>0.55+0.006×民心</code>；夜里自向 50 回归 2% 差额；可调夫役基数带 <code>0.12×民心</code></td>
+  <td>第 9 日倍数夜结民心 &lt;34 可有 400–700 人离城；民心 ≤0.5 或民心 &lt;35 且一方信任 &lt;12 可民变</td>
+  <td>民心提示、人口变动、结报</td>
+</tr>
+<tr>
+  <td>税额短收</td>
+  <td>相对已经过民心调整的常额少至少 12 两，或士绅把持且实收更低，会标短收；仍按实收一次入库</td>
+  <td>银少则可派工程和医疗范围缩小；相同一次税收可以受多个乘数同时作用</td>
+  <td>库银下方「昨夜商税／今夜预计」、钱粮账</td>
+</tr>
+<tr>
+  <td>次晨有人没来或仍在忙</td>
+  <td>可调基数 <code>round(34+14×当前人口/48,000+0.12×民心)</code>，再扣病家或乡户留人、跨夜仍在当差、欠薪扣班和联呈放人回田</td>
+  <td>账上有钱也可能因 20 人不足而无法加筑；缺工与班房没空分别查</td>
+  <td>衙门时牌、钱粮夜账</td>
+</tr>
+<tr>
+  <td>征夫</td>
+  <td>完工 +26／45／55 人，按抗役或农户信任判；发差民心 −8，办成农户 −8、河工 +5</td>
+  <td>缓眼下人手；连续征役可损乡村配合并形成联呈</td>
+  <td>拟批预计、到役回报、五方议事</td>
+</tr>
+<tr>
+  <td>劝分富户</td>
+  <td>收益按士绅信任决定基数，随次数每次少 18 个百分点，最低 35%；正常信任首次约银 533、粮 287</td>
+  <td>士绅信任 −12、农户 +3，另记劝分回文；频繁劝分和反复平粜可引发联呈</td>
+  <td>拟批、账、士绅回文</td>
+</tr>
+<tr>
+  <td>征夫回报与联呈时间</td>
+  <td>两次办结后回报列已办次数、农户与河工信任、八日条件。最早第 12 天夜结核对，第 13 天 00:00 收到；已有联呈或尚在复查期时更晚</td>
+  <td>实际核对使用到夜结时的条件，另有两方近八日共同受损的路径</td>
+  <td>回报直达征夫节点，可沿连线看联呈与失期</td>
+</tr>
+<tr>
+  <td>五方总体或两家关系失衡</td>
+  <td>信任先向 50 回调 0.7%。总差≥24 时，额外扣民心 min(0.32, 0.06＋(差值−24)×0.01)，最弱方再 −0.08；某些指定两方另满足强 ≥62、弱 ≤45、差 ≥20 就能出势倾戏；单方 &lt;26 又有各自离心戏</td>
+  <td>同时影响工价、到货、点役以及民变条件；高信任也可能带来抬价、把持</td>
+  <td>城中明细「势倾」可看当夜试算、候选争执与可办差务。旧来报保留当时记录。</td>
+</tr>
+<tr>
+  <td>旧怨尚未消</td>
+  <td>每夜每方以 <code>7%+5%×旧怨份数</code> 有机会讨一笔</td>
+  <td>士绅使米价 ×1.035；商贾追脚钱最多 35 两；农户次晨少 4 人；流民使民心 −1.5；河工使最低堤浸透 +4</td>
+  <td>议事旧怨，分项夜报或钱粮账</td>
+</tr>
+<tr>
+  <td>五方立约履约或失约</td>
+  <td>信任至少 34、每日最多一约。先垫付，按时办完指定事则信任 +6、人情 +1（上限 3）；失约信任 −12、旧怨 +1，约的冷却时间也更长</td>
+  <td>后续合作、报价与夜间追讨变化；完成至少三家守约计成就</td>
+  <td>议事、期限、回执、结报</td>
+</tr>
+<tr>
+  <td>联呈成型</td>
+  <td>第 12 日起，无未结联呈、上次联呈至少十日且过了复查期才检查。任一指定组合的双方近八日各有旧怨可成型；也可因累计平粜与劝分至少三次且士绅 &lt;50、商贾 &lt;55，或征夫至少两次且农户 &lt;52，并满足河工 &lt;58 或「新局且最近一次征夫距今不超过八日」其中之一；棚户线是米价 ≥0.72 且流民 &lt;45，或主仓不足七夜口粮、同时有积水或安置逾人口 5% 且流民 &lt;52</td>
+  <td>依次先查三组近期积怨，再查三组数值条件；成型之后改看限期内实际做成了什么</td>
+  <td>夜结来报、五方议事</td>
+</tr>
+<tr>
+  <td>其余预警的本局补救</td>
+  <td>从预警点入机制图的「看现在能办的差」，沿用该条预警的具体期限。堤防按选中堤段、粮市与主仓分账、病坊分别算清积压和分棚减少的新增。</td>
+  <td>共用本局可调夫役、粮银、物料、已派差务和班房回报做试算。赶不上临界点时可查看后续拟批。平粜、赈粥或输粟会提示当夜口粮是否还够。来函按复函限期和办结回报分别提示，县案按实际选项的缺项及工期呈现。</td>
+  <td>来报、机制图、各处拟批或案卷</td>
+</tr>
+<tr>
+  <td>三档危机提示与原位返回</td>
+  <td>频繁档在对应读数或面板旁主动显示推算险情和备办机会。适中档保留急险、限期事项和最需预防的一段堤。较少档主动标出已发生的险情、来报与明确期限。案头预警可在任一档主动查阅和筛选。</td>
+  <td>现场标记直达该次的原因、影响与本局可办差务，关闭详解返回原读数。标签区分昨夜已入账的商税短收和按已发差务试算的今夜短收。提示排序比较时限与工期，并计入班房占用。</td>
+  <td>现场读数、签押案头、机制图</td>
+</tr>
+<tr>
+  <td>多段堤防同时吃紧</td>
+  <td>公共来水预报里，两段以上预计贴顶，或个别堤段单次加筑仍留不稳余量时，单列「比较退水办法」。已排的退水工程预计足以覆盖时，撤下这条提示。</td>
+  <td>开渠降低全线水势并抬米价、疫势。浚河使水位与旧堤同时下降，净余量仍增加。迁民可在水到前降低伤亡。按本局银粮、人手和排班比较，可选择只守最险一段或为别处保留资源。</td>
+  <td>河防面板与退水详解</td>
+</tr>
+<tr>
+  <td>劳役与势倾的本局补救</td>
+  <td>补救卡用实存粮银、当前可调人手、差令、班房回报和本局限期试算。农户约立约先拨 18 人，巡堤办结和销约合计 +7；平粜另补农户 +6，花主仓 1,400 石，须看发完还够不够夜粮。</td>
+  <td>立约另有期限；差务只有回报后才记信任。若收到点役册，缺人可用既有人情调来 35 人、扣农户信任 3 点，随后重新核对是否可放 12 人回田。夜结仍按停征、回批和可调人数三项核对。</td>
+  <td>来报中的「眼下还能做什么」、五方议事、点役册</td>
+</tr>
+<tr>
+  <td>劳役联呈回批（新局）</td>
+  <td>五方议事查看点役册。放一班回田，当下少 12 名可调夫役，到期夜结前每日点役仍扣 12 人，农户信任 +6；保留原堤班，农户信任 −6</td>
+  <td>两种回批均须停征满三日（按游戏日期之差计）且到期夜结留足 26 名可调夫役。收回联呈后结束回田假</td>
+  <td>联呈来报、点役册、回批案卷、次晨夜账</td>
+</tr>
+<tr>
+  <td>联呈到期</td>
+  <td>前两类持 3 日期限，分别看价格≥0.38 且停平粜三日、或停征三日且可调≥26 人，新局还须回批点役册；第三类持 2 日，检查平粜／赈粥完成或价格≤0.62 且棚户供食压力已解除</td>
+  <td>如期时五方各 +3；失期可能罢市且价即时 ×1.06、劳役联呈失期后两日内堤工打折（如浚河退水减半），或抢粮损主仓 10%、银最多 180 两、民心 −6。单扶一方也可拆盟，另一方信任受损</td>
+  <td>联呈动态读数、回文、结账</td>
+</tr>
+<tr>
+  <td>邻县回文</td>
+  <td>全应关系 +7／朝誉 +2，半应 +3／+1；回信限期内也可辞复</td>
+  <td>陈留实测得塘报，封丘全应会防按后续险情再开工食案，中牟全应接收人口或排积水，消耗祥符的同一条船或同一班工</td>
+  <td>邻县簿、地图、回执</td>
+</tr>
+<tr>
+  <td>请赈和输粟</td>
+  <td>朝誉≥45 且自上次到账隔至少 12 日（初次最早第 12 日），差房 8 小时；回报按折减／足额／从优给粮 720／900／1,125 石、银 304／380／475 两，扣朝誉 9。输粟费 900 石和民心 3，渡船 6 小时后朝誉 +6（新局）</td>
+  <td>请赈可能掉出下次资格或完城线；输粟挤占船期且少一笔主仓粮</td>
+  <td>拟批和办结，顶栏朝誉</td>
+</tr>
+<tr>
+  <td>御史、饰报与朝命</td>
+  <td>据实报可得 500 两、600 石、民心 +2、朝誉 −8；送礼银 −500、朝誉 +10、约 9 日后回文；饰报朝誉 +7，十日内若决口另扣 22</td>
+  <td>眼下救急与未来仕途发生冲突；大规模调粮又可能与主仓和船期竞争</td>
+  <td>御史查问、未了事务、交接</td>
+</tr>
+<tr>
+  <td>县案完工或过时</td>
+  <td>每案有自己的 <code>效果＋截止时刻</code>，如修堤、清欠、造册、改粮价。未办理的部分米粮案到期会使米价 +0.08，部分赈务案到期民心 −1.5、疫势 +1.2</td>
+  <td>路线影响县案船程、清欠影响点役、造册影响部分查找耗时，已办和未办进交接</td>
+  <td>证物、限期、回执及第百日交接</td>
+</tr>
+<tr>
+  <td>逼近百日或败局线</td>
+  <td>两次决口、民变、人口 &lt;开局 35%、朝誉 &lt;15 都可提前结束</td>
+  <td>百日「完城」须零决口、在城人口≥开局 82%、民心≥50、朝誉≥30。其余先排除败局，再按在城人口 72%、55% 分守城、残城、孤城；本会完城而朝誉不足 30 则降为守城。成就另判零决口守百日、合龙、三方守约</td>
+  <td>百日结报、已办与未办、三个成就</td>
+</tr>
+</tbody>
+</table></div>
+<p>连锁表的底层依据可从此逐层检索。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1431" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1431 行">水务和决口</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L751" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 751 行">市场和病坊</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L942" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 942 行">夜结、民心和旧怨</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L1326" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 1326 行">联呈</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/story.rs#L257" target="_blank" rel="noopener" title="查看源码：game/src/story.rs 第 257 行">县案效果</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/ui.rs#L2088" target="_blank" rel="noopener" title="查看源码：game/src/ui.rs 第 2088 行">结报成就</a></p>
+<h3 id="剧情怎样进入数值">剧情怎样进入数值<a class="anchor" href="#剧情怎样进入数值" aria-label="本节链接">#</a></h3>
+<p>县里批了什么、经手人实际做完什么、后来哪本账用得上，是三层不同的信息。前案能让后案<strong>提早入选</strong>，仍要等日窗和每日来报名额。前案也可能只<strong>改变一段对白</strong>。例如南门低巷进过水，第 16 日粥棚戏会引用南门结报。真正让疫势降 2 点的是到近处支锅的选项。</p>
+<div class="table-wrap" data-table="3"><table class="table-threads">
+<thead>
+<tr>
+  <th>前案发生的事</th>
+  <th>写入实际记录</th>
+  <th>后案何时读取与数值结果</th>
+  <th>哪些动作彼此独立</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>《旧桩在哪儿》随老杜实勘，或亲勘东堤</td>
+  <td>东堤已勘</td>
+  <td>《退单夹层》可在第 5 日入选，没勘到第 6 日也可入选。《两条水线》只有读到老杜实勘的回执，才引用那张禁靠图</td>
+  <td>临时改靠、派人看水只处理眼前事</td>
+</tr>
+<tr>
+  <td>《两条水线》验回程、《留船的人与等船的人》短程验签</td>
+  <td>县务船确认回航</td>
+  <td>所有后续县案渡船在基础工期上少绕 1 小时</td>
+  <td>第 20、31、33 案的陆路或高坡查验只记本案；第 31 案实际派短舟并验签仍能确认回航</td>
+</tr>
+<tr>
+  <td>《夜里归来的第二趟》先雇小舟、把脚价另记</td>
+  <td>船脚待兑</td>
+  <td>后续县案渡船加 1 小时。和未验回航相叠，最多比基础工期长 2 小时。《留船的人与等船的人》有欠时限 32 小时，实兑支 75 两并去掉欠付加时</td>
+  <td>无待兑旧欠时核船牌 0 两；另排短程可以验路，积欠仍在</td>
+</tr>
+<tr>
+  <td>《棚号画在门板上》逐户对现址等实际登记</td>
+  <td>补入当前实际住处</td>
+  <td>作《一排空碗》时可省问路的 1 小时，例如亲自访病的基础 2 小时，未登记须 3 小时</td>
+  <td>抄房契、缓征具文、封工钱凭据、交钥匙或转办状纸各有回执，不替住户实访</td>
+</tr>
+<tr>
+  <td>《工牌倒挂》逾期或停缓工</td>
+  <td>记欠工，并扣班</td>
+  <td>当天从可调夫役扣 12，此后点卯仍少 12。《库里有银，手上无领》实兑支 150 两，办成恢复这 12 人</td>
+  <td>已清则后案只核册，支银 0。临时协守可补一班，旧欠仍须实付</td>
+</tr>
+<tr>
+  <td>《退回来的工估》选择先垫银卸木</td>
+  <td>排一份第 9 日回文和第 72 日核账</td>
+  <td>在第 9 日回文选择实付脚夫工资，若第 72 日的核账仍在待办，则原日期改读已领版本</td>
+  <td>本线是急用木料的脚夫账，与县案工牌欠款分别核验</td>
+</tr>
+<tr>
+  <td>第 20 日《一处报了两回》补核西洼</td>
+  <td>记西洼灾册已核</td>
+  <td>第 40 日《仓吏的钥匙》按册发米，固定民心 +2 再加 +6，合计 +8。未核时附加 −3，合计 −1。每次民心仍受 0–100 上限</td>
+  <td>第 58 日来报后认下实领回执也写入这项记录，可用于第 75 日清册复核和退水复勘。它不会倒改第 40 日已经办过的事</td>
+</tr>
+<tr>
+  <td>第 40 日《仓吏的钥匙》折银</td>
+  <td>支银 240，两点朝誉</td>
+  <td>仅在米价低于 0.65 两／石、无积水且市粮周转超过 0.75 日时可买到米，民心 +7；否则 −3</td>
+  <td>直接支银不增加粮铺库存，第 14 版及更早沿起局时的折银判断</td>
+</tr>
+<tr>
+  <td>第 10 日按口给粥、第 16 日分锅或发米留粥</td>
+  <td>记本日实际赈食</td>
+  <td>从今天起三夜有效；粮市困顿对民心、流民信任的损失乘 0.35，并在有效期内挡住断供聚众；联呈核的是办过的账</td>
+  <td>市粮和米价照旧结算。第 16 日若只维持原锅，隔水户没收到，救急时效不刷新</td>
+</tr>
+<tr>
+  <td>封丘《北岸会防》全应并办结</td>
+  <td>合作已履行，下一往来日期为办结日 +4</td>
+  <td>无待答来函、未发过续函，且北堤浸透 ≥48 或汛峰在 5 日内，才会收到《北堤夜饭》</td>
+  <td>转报河厅的半应不写全应合作</td>
+</tr>
+<tr>
+  <td>《湿泥地上的界绳》办结</td>
+  <td>本案查验回执</td>
+  <td>可令《口粮与地租算哪笔》在窗口内提前入选，只查了借住地时会明说田界仍待复勘</td>
+  <td>到第 83 日后案也可独立出现，实领赈粮、田税缓征和地主延租各在自己的凭据上</td>
+</tr>
+</tbody>
+</table></div>
+<p>舟船算例。基础 4 小时，未验回航且仍欠船脚时是 6 小时。只查了陆路仍是 6 小时，真实验回航后为 5 小时，再实际清欠才回到 4 小时。台词提到哪笔旧账，可以在选项工期和回报的银两里交叉核对。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/story.rs#L168" target="_blank" rel="noopener" title="查看源码：game/src/story.rs 第 168 行">县案调度、工期与费用</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/story_threads.rs#L80" target="_blank" rel="noopener" title="查看源码：game/src/story_threads.rs 第 80 行">条件对白</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L779" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 779 行">折银买米</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/events.rs#L1499" target="_blank" rel="noopener" title="查看源码：game/src/events.rs 第 1499 行">实际计入赈食</a> · <a class="ext-link" href="https://winter-secret.github.io/bairiyu-evidence/" target="_blank" rel="noopener" title="打开史料志 · 证据链">逐事查证据链</a></p></section>
+<section class="chapter" aria-labelledby="十差务价目与办结去向"><h2 id="十差务价目与办结去向">十、差务价目与办结去向<a class="anchor" href="#十差务价目与办结去向" aria-label="本节链接">#</a></h2>
+<p>下表列常规 17 道差的初始基价与班房。发令扣一道差令，所列工价可能再受交情、方略、米价影响。民心有些在发令时扣，表中以「先扣」标出。信任变化按该差务标准效果，特殊回文和履约的额外变化另记。</p>
+<div class="table-wrap" data-table="4"><table class="table-prices">
+<thead>
+<tr>
+  <th>差务</th>
+  <th>班房／时长</th>
+  <th>发签时主要支出</th>
+  <th>回报时主要效果与信任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>加筑堤埽</td>
+  <td>河工／5 小时</td>
+  <td>基价 115 两，徙民方略 136 两，夫 20</td>
+  <td>单段初始随机增高 0.44–0.58 丈，再受堤高、夯土、河工与新土影响。河工 +4</td>
+</tr>
+<tr>
+  <td>巡堤查险</td>
+  <td>河工／2 小时</td>
+  <td>50 两、夫 10</td>
+  <td>四段浸透 −12、暗患乘 0.25，民心 +1；挂缆后可作验漏。差务提示比较当前余量、预报来水、各差效果和完工时间。河工 +2、农户 +1（普通巡护）</td>
+</tr>
+<tr>
+  <td>束水攻沙</td>
+  <td>河工／7 小时</td>
+  <td>基价 260 两、夫 30，先扣民心 2</td>
+  <td>常态退水 0.28 丈，抗役时 0.14；四段堤各降至多 0.03 丈。河工 −4、农户 +2</td>
+</tr>
+<tr>
+  <td>开渠分洪</td>
+  <td>河工／6 小时</td>
+  <td>基价 380 两（分洪方略 320）、夫 34，先扣民心 3</td>
+  <td>常态退水 0.50 丈，先前开渠标记可至 0.56、分洪方略 0.66；弱河工乘 0.85，抗役时用 0.55。疫势 +2、价略涨。农户 −3、商贾 +2</td>
+</tr>
+<tr>
+  <td>掩骼埋胔</td>
+  <td>河工／4 小时</td>
+  <td>70 两、夫 20</td>
+  <td>疫势 −12、民心 +4，流民和士绅各 +3</td>
+</tr>
+<tr>
+  <td>邻境购粮</td>
+  <td>渡船／8 小时</td>
+  <td>约 <code>2,200×折算后的邻境米价×1.20</code>，再按商贾调整；开局报价 898 两</td>
+  <td>主仓 +2,200 石、米价 ×1.02，商贾 +5、流民 +2。可另触发搭船米</td>
+</tr>
+<tr>
+  <td>赴邻埠买秸料</td>
+  <td>渡船／7 小时</td>
+  <td><code>240×米价÷0.34</code> 取整</td>
+  <td>到岸 +3 垛，满足有期限的购料约</td>
+</tr>
+<tr>
+  <td>迁民高阜</td>
+  <td>渡船／5 小时</td>
+  <td>560 两、夫 26，先扣民心 3</td>
+  <td>高地安置约 +全城人口 10%，开启撤离减伤。流民 +7、士绅 −4、农户 −2</td>
+</tr>
+<tr>
+  <td>输粟助漕</td>
+  <td>渡船／6 小时</td>
+  <td>900 石，先扣民心 3</td>
+  <td>新局朝誉 +6，士绅 +6、商贾 +2、农户 −3、流民 −4</td>
+</tr>
+<tr>
+  <td>开仓平粜</td>
+  <td>差房／3 小时</td>
+  <td>1,400 石</td>
+  <td>银约 <code>1,400×办结前米价×0.95</code> 再看交情，压价、添市粮、升民心。商贾 −5、农户 +6、流民 +5</td>
+</tr>
+<tr>
+  <td>煮粥赈饥</td>
+  <td>差房／3 小时</td>
+  <td>90 两、800 石、夫 18</td>
+  <td>供食三日；民心 +11 或 +5、疫势 +3 或 +6。流民 +9、士绅 −3</td>
+</tr>
+<tr>
+  <td>施药问疾</td>
+  <td>差房／3 小时</td>
+  <td>170 两、夫 12</td>
+  <td>额外接诊最多 32 人，疫势最多 −20、民心 +3，流民 +5、士绅 +2</td>
+</tr>
+<tr>
+  <td>征夫护堤</td>
+  <td>差房／2 小时</td>
+  <td>先扣民心 8</td>
+  <td>役 +26／45／55；农户 −8、河工 +5</td>
+</tr>
+<tr>
+  <td>劝分富户</td>
+  <td>差房／4 小时</td>
+  <td>先扣民心 4</td>
+  <td>按士绅信任、累计次数算实收银粮；士绅 −12、农户 +3，并排后续回文</td>
+</tr>
+<tr>
+  <td>祭河神</td>
+  <td>差房／2 小时</td>
+  <td>220 两</td>
+  <td>民心 +8，启动两夜守夜；农户 +5、士绅 +3、河工 +4</td>
+</tr>
+<tr>
+  <td>购塘报</td>
+  <td>差房／3 小时</td>
+  <td>60 两</td>
+  <td>塘报生效 3 日，商贾 +2、士绅 +1</td>
+</tr>
+<tr>
+  <td>报灾请赈</td>
+  <td>差房／8 小时</td>
+  <td>资格检查，使用差令与班房</td>
+  <td>按朝誉档拨粮拨银，民心 +2，朝誉 −9，农户 +4、流民 +3、士绅 −2</td>
+</tr>
+</tbody>
+</table></div>
+<p>另有靠现场核验开放的短差。亲勘、点仓、问棚户各占「你亲办」1 小时。压护为银 45 两、夫 6、河工 2 小时；移高仓为粮 300、夫 6、差房 2 小时；启高仓差房 1 小时；急粥为粮 220、夫 5、差房 1 小时；分棚为夫 8、差房 2 小时。亲查是取证，交办后等经手人回来才写入结果。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/watch.rs#L22" target="_blank" rel="noopener" title="查看源码：game/src/watch.rs 第 22 行">班房和时长</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L2055" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 2055 行">费用与实际完工</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/magistrate.rs#L49" target="_blank" rel="noopener" title="查看源码：game/src/magistrate.rs 第 49 行">现场短差</a></p>
+<h3 id="备汛方略的长期影响">备汛方略的长期影响<a class="anchor" href="#备汛方略的长期影响" aria-label="本节链接">#</a></h3>
+<div class="table-wrap" data-table="5"><table class="table-plans">
+<thead>
+<tr>
+  <th>方略</th>
+  <th>定策时</th>
+  <th>之后发生什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>徙民让水</td>
+  <td>银 −300、民心 −6、至少安置全城 6%，并写入已撤离</td>
+  <td>降低决口伤亡率并再乘 0.85，但加筑基价由 115 升至 136 两，安置影响病坊。</td>
+</tr>
+<tr>
+  <td>开渠分洪</td>
+  <td>银 −900、河水 −0.18 丈、米价 +0.02 两／石</td>
+  <td>开渠基价 380→320，两边河工条件相同的情况下，基础退水从常规 0.50 到 0.66 丈，价升幅从 1% 到 2%。</td>
+</tr>
+<tr>
+  <td>缮完故堤</td>
+  <td>银 −500，东堤 +0.50 丈、浸透 +12</td>
+  <td>常规加筑的加高量乘 1.20，新增暗患乘 0.50，夜间损高乘 0.88，已有暗患的夜间增长乘 0.60。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这三种方略分别买的是撤离、退水和堤身工程的余地。取舍要读本局的仓粮、人手、棚户、洪峰和时限。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/events.rs#L44" target="_blank" rel="noopener" title="查看源码：game/src/events.rs 第 44 行">议备汛的三项公文</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L489" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 489 行">方略影响的说明</a></p>
+<h3 id="五方议事的两种交换">五方议事的两种交换<a class="anchor" href="#五方议事的两种交换" aria-label="本节链接">#</a></h3>
+<div class="table-wrap" data-table="6"><table class="table-pacts">
+<thead>
+<tr>
+  <th>人物与所属方</th>
+  <th>签约先给 → 县里限期要办</th>
+  <th>讨人情时换来什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>沈敬之 · 士绅</td>
+  <td>粮 +750 → 三日内平粜</td>
+  <td>粮 +1,200，后续可能被追问</td>
+</tr>
+<tr>
+  <td>王里正 · 农户</td>
+  <td>役 +18 → 两日内查验约定险段或巡堤</td>
+  <td>役 +35</td>
+</tr>
+<tr>
+  <td>钱掌柜 · 商贾</td>
+  <td>银 +260 → 三日内渡船带回粮或秸料</td>
+  <td>银 +450，后续可能被追问</td>
+</tr>
+<tr>
+  <td>周三 · 流民</td>
+  <td>疫势 −3 → 两日内完成煮粥或急粥</td>
+  <td>塘报三日</td>
+</tr>
+<tr>
+  <td>老杜 · 河工</td>
+  <td>秸料 +1 垛 → 三日内加筑或压护指定段</td>
+  <td>四段浸透各 −18，最低段堤顶 +0.15 丈（受上限约束）</td>
+</tr>
+</tbody>
+</table></div>
+<p>签约的当前期限含当日，最长到第 100 日。每次使用人情消耗一份并减同方信任 3 点。追问约十日后进待办，剧情可继续影响钱粮。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/accord.rs#L66" target="_blank" rel="noopener" title="查看源码：game/src/accord.rs 第 66 行">立约真实条件</a> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L551" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 551 行">通融实现</a></p></section>
+<section class="chapter" aria-labelledby="十一从实玩读数到连锁后果"><h2 id="十一从实玩读数到连锁后果">十一、从实玩读数到连锁后果<a class="anchor" href="#十一从实玩读数到连锁后果" aria-label="本节链接">#</a></h2>
+<p><strong>实测有粮在仓时的市面断供。</strong> 积水缺货的 Summer 试演夜里，商税实收约 33 两，夜账能拆出民心、积水和米贵缺货分别减了多少。随后派平粜，主仓当场扣 1,400 石，市粮仍为 0。差房三小时办完，市粮到 5 日，价从 0.59 降到 0.53 两／石，银增 786 两。沿连锁表可以预期下一夜缺货拖累减轻，但下一夜到底实收多少，还要重新经过民心、积水、粮行、疫势等条件。这条实测用独立盘面，所走的是正局的派差和夜结入口。 <span class="localdoc" title="本地核对文档《百日雨_全机制核查.md》，未随公网站点发布">实测记录</span></p>
+<p><strong>按公式推演病坊怎样卡住堤工。</strong> 把其他条件固定，设入夜前已有 18 人待诊，新来 22 人、正常接诊 8 人，则剩 32 人。次晨因此少到 6 人。如果本来有 24 人可调，扣后只剩 18 人，便低于加筑要求的 20 人。夜后才发施药，虽能很快清掉这 32 人，这一晨的名册已经扣过人手。若知道当夜会新增且可派人，有积水或棚地拥挤时先分棚，或把施药安排在子正前完工，便有机会少堆到 32 人。这里的关键是差务完工时点与夜间点役谁先谁后。 <span class="localdoc" title="本地核对文档《百日雨_课堂核验与机制实现.md》，未随公网站点发布">病坊核验盘面</span> · <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/main.rs#L956" target="_blank" rel="noopener" title="查看源码：game/src/main.rs 第 956 行">次日点役</a></p>
+<p><strong>第 11 版的三个正局片段。</strong> 以下是在 Summer 实际派差后读取的盘面。米价一行的商税为当夜预估。</p>
+<div class="table-wrap" data-table="7"><table class="table-slices">
+<thead>
+<tr>
+  <th>玩法</th>
+  <th>动手前</th>
+  <th>办完后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高仓启封 · 种子 42，第 2 日 09:00</td>
+  <td>高仓 900／1,800 石，主仓 30,793 石</td>
+  <td>10:00，高仓归零，主仓增至 31,693 石</td>
+</tr>
+<tr>
+  <td>开仓平粜 · 种子 1530041288，第 78 日 00:00</td>
+  <td>米价 0.71 两／石，今晚预计收商税 91 两</td>
+  <td>支主仓 1,400 石。03:00 米价降到 0.64 两／石，今晚预计商税重新算为 114 两</td>
+</tr>
+<tr>
+  <td>施药问疾 · 种子 3180045246，第 94 日 00:00</td>
+  <td>疫势 57.5，976 人待诊，预警称若放着不管，当夜疫势约到 58.4</td>
+  <td>03:00 疫势降到 37.5，剩 944 人待诊。还需查供食、积水和棚户拥挤</td>
+</tr>
+</tbody>
+</table></div>
+<p>两版共跑 400 局，采用同一批 40 个种子与五种固定打法。其中三种常规打法各版合计 120 局，「完城」从 88 局增到 94 局。专门搁置粮市与病坊的打法每版 40 局，「民变」从 2 局增到 6 局。这组结果反映固定打法的表现，可按种子复跑。 <span class="localdoc" title="本地核对文档《百日雨_三项生计上线/上线核验.md》，未随公网站点发布">实玩截图、对照口径与逐局数据</span></p>
+<h3 id="为什么是这些数">为什么是这些数<a class="anchor" href="#为什么是这些数" aria-label="本节链接">#</a></h3>
+<div class="table-wrap" data-table="8"><table class="table-scales">
+<thead>
+<tr>
+  <th>游戏给定的尺度</th>
+  <th>它在系统中起的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>32,000 石与每人每夜 0.0064 石</td>
+  <td>开局主仓约 104 夜，能先建立正常粮账，再让冲损、赈粥、迁入和外调推着玩家重新筹粮。</td>
+</tr>
+<tr>
+  <td>河面上限 10.0 丈、堤顶上限 10.6 丈</td>
+  <td>给高水位时继续修守保留空间。局部偏差、暗患与再涨水仍可压缩余量。</td>
+</tr>
+<tr>
+  <td>市粮的 5 日预警、0.75 日断供、三夜聚众</td>
+  <td>把「看见风险、安排船期、承受后果」分成几步。仓里还有粮时也能选择是否调上街。</td>
+</tr>
+<tr>
+  <td>高仓 1,800 石，每次移 300 石</td>
+  <td>备满能保住约六夜开局口粮。六趟转仓占用差令和差房，适合在汛情紧前分批安排。</td>
+</tr>
+<tr>
+  <td>米价从 0.70 至 0.90 逐步加重困顿</td>
+  <td>稀缺、高价可同时拖低税入。按当前库存和今晚口粮权衡是否平粜，也可用赈粥缓解高价对民心和流民信任的冲击。</td>
+</tr>
+<tr>
+  <td>疫势 48、50、55 三道门槛</td>
+  <td>病亡、税损和民心、商贾信任下降各有门槛。即使一次施药压低疫势，夜间候诊还要由供食、积水和棚户条件共同决定。</td>
+</tr>
+<tr>
+  <td>病坊接诊八人、待诊 18 后缺工、26 后连续积压</td>
+  <td>新增略高于接诊可以先积起来，到一定规模才外溢到河工；施药救眼下，分棚减续发。</td>
+</tr>
+<tr>
+  <td>120 两税基与 50 两巡堤、170 两施药、115 两起的加筑</td>
+  <td>每夜正常银入可维持部分常备行动，洪患和罢市同时打到收入时，几道差就会争同一笔库银。</td>
+</tr>
+<tr>
+  <td>3 道差令与共享工期</td>
+  <td>同日预算允许多处下差，同时让抢同一条船、同一班河工有后果。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是从现行参数和计算结果归纳出的设计作用。正局触发率、打法与样本另见对照表，例如有些局长时间不用施药，有些局的病坊反复积压。剧幕、史料和数值各有证据：南门冲漏可以回查 1841—14 号牛鉴奏报；单船工期、18 人和 20:00 进水用于这个玩法；两者在史料志中可顺同一场戏核对。 <span class="localdoc" title="本地核对文档《百日雨_全机制核查.md》，未随公网站点发布">正局触发、条件和对照样本</span> · <span class="localdoc" title="本地核对文档《百日雨_洪涝档案影印逐条校核.md》，未随公网站点发布">南门影印出处与改编</span></p>
+<h3 id="核对后已更正的口径">核对后已更正的口径<a class="anchor" href="#核对后已更正的口径" aria-label="本节链接">#</a></h3>
+<ul>
+<li>频繁提示已说明请赈拿银粮、到账扣朝誉 9，新局输粟办结加 6；朝誉不足 45 时会提示递奏受限。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L2396" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 2396 行">实结朝誉</a></li>
+<li>旧讲解曾把市粮正常到货写成每夜 +0.95 日。现行新局在无积水、无罢市、无阻航时基准 +1.00，另算信任带来的增减。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/game.rs#L751" target="_blank" rel="noopener" title="查看源码：game/src/game.rs 第 751 行">现行到货分支</a></li>
+<li>封丘第二封信「北堤夜饭」已在手册和邻县簿说明为送夜班口粮。全应耗本县粮 550 石、银 30 两、夫 4，渡船 6 小时后北堤浸透 −9。第一封「北岸会防」才运料并耗一垛。 <a class="src-link" href="https://github.com/Winter-Secret/bairiyu/blob/main/game/src/neighbor_cases.rs#L57" target="_blank" rel="noopener" title="查看源码：game/src/neighbor_cases.rs 第 57 行">封丘两封来函</a></li>
+</ul></section>
+      </article>
+      <footer class="foot">
+        <p>本文是《百日雨》机制解说文档的网页版，数值与规则以游戏当前版本为准。相关站点：<a href="https://winter-secret.github.io/bairiyu/" target="_blank" rel="noopener">网页试玩</a> · <a href="https://winter-secret.github.io/bairiyu-evidence/" target="_blank" rel="noopener">史料志 · 证据链</a>。文中带 ↗ 的链接会打开 GitHub 源码或外部站点；“本地核对文档”为未随公网发布的内部记载。</p>
+      </footer>
+    </div>
+  </div>
+</main>
+<a href="#top" class="totop" id="totop" aria-label="回到顶部">↑</a>
+<script>
+(function () {
+  'use strict';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- 目录高亮与阅读进度 ---------- */
+  var headings = $$('#reading h2[id], #reading h3[id]');
+  var progress = $('#progress');
+  var totop = $('#totop');
+  var tocLinks = $$('.directory a[href^="#"], .mobile-toc a[href^="#"]');
+  var ticking = false;
+  function decodeId(a) {
+    try { return decodeURIComponent(a.getAttribute('href').slice(1)); }
+    catch (e) { return a.getAttribute('href').slice(1); }
+  }
+  function update() {
+    ticking = false;
+    var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (progress) progress.style.width = Math.min(100, Math.max(0, top / max * 100)) + '%';
+    if (totop) totop.classList.toggle('show', top > 600);
+    var barH = (document.getElementById('topbar') || {}).offsetHeight || 0;
+    var offset = barH + 40;
+    var current = headings.length ? headings[0].id : null;
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top <= offset) current = headings[i].id;
+      else break;
+    }
+    if (headings.length) {
+      var last = headings[headings.length - 1].getBoundingClientRect();
+      if (last.bottom <= offset || (top > 0 && Math.ceil(top + window.innerHeight) >= doc.scrollHeight - 2)) {
+        current = headings[headings.length - 1].id;
+      }
+    }
+    tocLinks.forEach(function (a) {
+      if (decodeId(a) === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  /* ---------- 目录链接在移动端自动收起 ---------- */
+  $$('.mobile-toc a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      setTimeout(function () {
+        var d = document.querySelector('.mobile-toc');
+        if (d) d.open = false;
+      }, 60);
+    });
+  });
+
+  /* ---------- 全文搜索 ---------- */
+  var search = $('#search');
+  var panel = $('#searchResults');
+  var items = [];
+  function cleanText(el) {
+    var c = el.cloneNode(true);
+    $$('.anchor', c).forEach(function (a) { a.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  if (search && panel) {
+    $$('#reading p, #reading li, #reading tr, #reading h2[id], #reading h3[id]').forEach(function (el) {
+      if (el.closest('.diagram') || el.closest('.mermaid-src')) return;
+      if (el.tagName === 'TR') { if (el.closest('thead')) return; }
+      else if (el.closest('tr')) return;
+      var text = cleanText(el);
+      if (!text) return;
+      var chapter = el.closest('.chapter');
+      var sec = '导言';
+      if (chapter) {
+        var h2 = chapter.querySelector('h2');
+        if (h2) sec = cleanText(h2);
+      }
+      items.push({ el: el, text: text, lower: text.toLowerCase(), sec: sec });
+    });
+  }
+  var activeIdx = -1;
+  function escHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function snippet(text, q) {
+    var i = text.toLowerCase().indexOf(q);
+    if (i < 0) return escHtml(text);
+    var start = Math.max(0, i - 24);
+    var end = Math.min(text.length, i + q.length + 52);
+    var pre = (start > 0 ? '…' : '') + text.slice(start, i);
+    var mid = text.slice(i, i + q.length);
+    var post = text.slice(i + q.length, end) + (end < text.length ? '…' : '');
+    return escHtml(pre) + '<mark>' + escHtml(mid) + '</mark>' + escHtml(post);
+  }
+  function renderSearch() {
+    var raw = search.value.trim();
+    var q = raw.toLowerCase();
+    if (!q) { panel.hidden = true; panel.innerHTML = ''; panel._shown = []; activeIdx = -1; return; }
+    var hits = [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].lower.indexOf(q) >= 0) hits.push(items[i]);
+    }
+    var shown = hits.slice(0, 30);
+    panel._shown = shown;
+    activeIdx = shown.length ? 0 : -1;
+    if (!hits.length) {
+      panel.innerHTML = '<div class="sr-empty">没有找到“' + escHtml(raw) + '”。可换个更短的词试试。</div>';
+    } else {
+      var html = '<div class="sr-meta">共 ' + hits.length + ' 处' + (hits.length > shown.length ? '，显示前 ' + shown.length + ' 处' : '') + ' · ↑↓ 选择，Enter 跳转，Esc 关闭</div>';
+      shown.forEach(function (it, idx) {
+        html += '<button type="button" class="sr-item' + (idx === 0 ? ' is-current' : '') + '" data-i="' + idx + '">' +
+                '<span class="sr-sec">' + escHtml(it.sec) + '</span>' +
+                '<span class="sr-text">' + snippet(it.text, q) + '</span></button>';
+      });
+      panel.innerHTML = html;
+    }
+    panel.hidden = false;
+  }
+  function goToResult(i) {
+    var shown = panel._shown || [];
+    var hit = shown[i];
+    if (!hit) return;
+    panel.hidden = true;
+    var el = hit.el;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 2000);
+  }
+  function setCurrent(i) {
+    var btns = $$('.sr-item', panel);
+    if (!btns.length) return;
+    activeIdx = (i + btns.length) % btns.length;
+    btns.forEach(function (b, k) { b.classList.toggle('is-current', k === activeIdx); });
+    btns[activeIdx].scrollIntoView({ block: 'nearest' });
+  }
+  if (search && panel) {
+    search.addEventListener('input', renderSearch);
+    search.addEventListener('focus', function () { if (search.value.trim()) renderSearch(); });
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (panel.hidden) renderSearch(); setCurrent(activeIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setCurrent(activeIdx - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (!panel.hidden) goToResult(activeIdx < 0 ? 0 : activeIdx); }
+      else if (e.key === 'Escape') { panel.hidden = true; search.blur(); }
+    });
+    panel.addEventListener('click', function (e) {
+      var btn = e.target.closest('.sr-item');
+      if (btn) goToResult(Number(btn.getAttribute('data-i')));
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-wrap')) panel.hidden = true;
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault(); search.focus(); search.select();
+      }
+    });
+  }
+
+  /* ---------- 连锁表筛选 ---------- */
+  var chainInput = $('#chainFilterInput');
+  if (chainInput) {
+    var rows = $$('#chain-table tbody tr');
+    var count = $('#chainCount');
+    var clearBtn = $('#chainFilterClear');
+    var total = rows.length;
+    var apply = function () {
+      var q = chainInput.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var hit = !q || tr.textContent.toLowerCase().indexOf(q) >= 0;
+        tr.hidden = !hit;
+        if (hit) shown++;
+      });
+      count.textContent = q ? ('匹配 ' + shown + ' / ' + total + ' 条') : ('共 ' + total + ' 条');
+      clearBtn.hidden = !q;
+    };
+    chainInput.addEventListener('input', apply);
+    clearBtn.addEventListener('click', function () { chainInput.value = ''; apply(); chainInput.focus(); });
+    apply();
+  }
+
+  /* ---------- 流程图节点联动 ---------- */
+  $$('.diagram-svg').forEach(function (svg) {
+    var clear = function () {
+      svg.classList.remove('has-hover');
+      $$('.is-active', svg).forEach(function (el) { el.classList.remove('is-active'); });
+    };
+    $$('.node', svg).forEach(function (node) {
+      var id = node.getAttribute('data-n');
+      var activate = function () {
+        svg.classList.add('has-hover');
+        $$('.node, .edge, .edge-label', svg).forEach(function (el) {
+          var on = el.getAttribute('data-n') === id || el.getAttribute('data-a') === id || el.getAttribute('data-b') === id;
+          el.classList.toggle('is-active', on);
+        });
+      };
+      node.addEventListener('pointerenter', activate);
+      node.addEventListener('pointerleave', clear);
+      node.addEventListener('focus', activate);
+      node.addEventListener('blur', clear);
+    });
+  });
+
+  /* ---------- 流程图放大 ---------- */
+  var diagram = $('#diagram');
+  var zoomBtn = $('#diagramZoom');
+  if (diagram && zoomBtn) {
+    var setZoom = function (on) {
+      diagram.classList.toggle('is-zoomed', on);
+      document.body.classList.toggle('no-scroll', on);
+      zoomBtn.textContent = on ? '退出放大' : '放大查看';
+      zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) diagram.scrollTop = 0;
+    };
+    zoomBtn.addEventListener('click', function () {
+      setZoom(!diagram.classList.contains('is-zoomed'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && diagram.classList.contains('is-zoomed')) setZoom(false);
+    });
+  }
+})();
+</script>
+</body>
+</html>
